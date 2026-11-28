@@ -1,358 +1,861 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitJappa | Links</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitJappa | FocusHub & Links</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-    body {
-      font-family: 'Outfit', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #05070c);
-      color: #f8fafc;
-      padding: 24px;
-      overflow-x: hidden;
-    }
-
-    /* Subtiele achtergrond gloed */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      filter: blur(110px);
-      z-index: -1;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
-    body::before {
-      background: #5865F2;
-      top: -80px;
-      left: -80px;
-    }
-
-    body::after {
-      background: #e11d48;
-      bottom: -80px;
-      right: -80px;
-    }
-
-    .card-container {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 28px;
-      padding: 36px 28px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
-      text-align: center;
-    }
-
-    /* Profiel Header */
-    .avatar {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 16px;
-      border-radius: 26px;
-      background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
-      padding: 3px;
-      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
-    }
-
-    .avatar-inner {
-      width: 100%;
-      height: 100%;
-      background: #0f172a;
-      border-radius: 23px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: #fff;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: #94a3b8;
-      font-size: 0.95rem;
-      margin-bottom: 28px;
-    }
-
-    /* Link Kaarten */
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .link-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-decoration: none;
-      color: #ffffff;
-      padding: 16px 20px;
-      border-radius: 18px;
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      text-align: left;
-      overflow: hidden;
-    }
-
-    .link-card:hover {
-      transform: translateY(-4px) scale(1.015);
-    }
-
-    .link-card:active {
-      transform: translateY(0) scale(0.99);
-    }
-
-    .link-left {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      z-index: 1;
-    }
-
-    .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .link-info h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .link-info span {
-      font-size: 0.85rem;
-      opacity: 0.8;
-      display: block;
-      margin-top: 2px;
-    }
-
-    .action-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(4px);
-      z-index: 1;
-      transition: background 0.2s ease;
-    }
-
-    /* --- ROBLOX THEME --- */
-    .theme-roblox {
-      background: linear-gradient(135deg, #232527 0%, #191b1d 100%);
-      border-color: rgba(226, 35, 26, 0.45);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    .theme-roblox:hover {
-      border-color: #ff3b30;
-      box-shadow: 0 12px 28px rgba(226, 35, 26, 0.32);
-    }
-
-    .theme-roblox .icon-box {
-      background: linear-gradient(135deg, #e2231a, #991b1b);
-      box-shadow: 0 4px 12px rgba(226, 35, 26, 0.4);
-    }
-
-    .theme-roblox:hover .action-badge {
-      background: #e2231a;
-    }
-
-    /* --- DISCORD THEME --- */
-    .theme-discord {
-      background: linear-gradient(135deg, #5865F2 0%, #404EED 100%);
-      border-color: rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
-    }
-
-    .theme-discord:hover {
-      box-shadow: 0 12px 30px rgba(88, 101, 242, 0.55);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-
-    .theme-discord .icon-box {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .theme-discord:hover .action-badge {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    /* --- GITHUB THEME --- */
-    .theme-github {
-      background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
-      border-color: #30363d;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .theme-github:hover {
-      border-color: #8b949e;
-      box-shadow: 0 12px 28px rgba(255, 255, 255, 0.1);
-    }
-
-    .theme-github .icon-box {
-      background: #21262d;
-      border: 1px solid #30363d;
-    }
-
-    .theme-github:hover .action-badge {
-      background: #238636;
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 28px;
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
-    /* Toast melding voor Discord kopie */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #10b981;
-      color: #052e16;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 12px 22px;
-      border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      z-index: 100;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-  </style>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Dark theme background for GitJappa links view */
+        html.dark .gitjappa-bg {
+            background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #05070c);
+        }
+        /* Light theme background for GitJappa links view */
+        html:not(.dark) .gitjappa-bg {
+            background: radial-gradient(circle at top left, #e0e7ff, #f8fafc 55%, #f1f5f9);
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-700 transition-colors duration-200 gitjappa-bg">
 
-  <main class="card-container">
-    <div class="avatar">
-      <div class="avatar-inner">GJ</div>
-    </div>
-    <h1>GitJappa</h1>
-    <p class="subtitle">Vind mij op gaming & code platforms</p>
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors duration-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('links')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-pink-500 text-white flex items-center justify-center shadow-sm font-outfit font-bold text-base">
+                    GJ
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white hidden sm:inline font-outfit">GitJappa</span>
+            </div>
 
-    <div class="links-list">
-      <!-- ROBLOX -->
-      <a href="https://www.roblox.com/users/4028286880/profile" target="_blank" rel="noopener noreferrer" class="link-card theme-roblox">
-        <div class="link-left">
-          <div class="icon-box">
-            <!-- Roblox logo icoon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-              <path d="M5.164 0L0 18.627L18.836 24L24 5.373L5.164 0ZM14.072 14.614L9.386 13.279L10.721 8.593L15.407 9.928L14.072 14.614Z"/>
-            </svg>
-          </div>
-          <div class="link-info">
-            <h2>Roblox</h2>
-            <span>Bekijk mijn profiel</span>
-          </div>
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Tool Switcher">
+                <button onclick="switchTab('links')" id="tab-links" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span>Profile & Links</span>
+                </button>
+                <button onclick="switchTab('calculator')" id="tab-calculator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="calculator" class="w-4 h-4"></i>
+                    <span>Calculator</span>
+                </button>
+                <button onclick="switchTab('timer')" id="tab-timer" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span>Study Timer</span>
+                </button>
+                <button onclick="switchTab('notes')" id="tab-notes" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span>Notes</span>
+                </button>
+                <button onclick="switchTab('paint')" id="tab-paint" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    <span>Paint</span>
+                </button>
+            </nav>
+
+            <!-- Top Right Controls: Clock & Dark/Light Switch -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div id="header-clock" class="hidden md:flex items-center text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
+                    12:00 PM
+                </div>
+                <button onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i id="theme-icon" data-lucide="sun" class="w-5 h-5"></i>
+                </button>
+            </div>
         </div>
-        <span class="action-badge">Openen ↗</span>
-      </a>
+    </header>
 
-      <!-- DISCORD (Kopieert gebruikersnaam bij klikken) -->
-      <button type="button" onclick="copyDiscord()" class="link-card theme-discord">
-        <div class="link-left">
-          <div class="icon-box">
-            <!-- Discord logo icoon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-            </svg>
-          </div>
-          <div class="link-info">
-            <h2>Discord</h2>
-            <span>Gitjappa</span>
-          </div>
+    <!-- Notification Toast -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-message">Action completed</span>
         </div>
-        <span class="action-badge" id="discord-badge">Kopieer</span>
-      </button>
-
-      <!-- GITHUB -->
-      <a href="https://github.com/GitJappa" target="_blank" rel="noopener noreferrer" class="link-card theme-github">
-        <div class="link-left">
-          <div class="icon-box">
-            <!-- GitHub logo icoon -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-          </div>
-          <div class="link-info">
-            <h2>GitHub</h2>
-            <span>@GitJappa</span>
-          </div>
-        </div>
-        <span class="action-badge">Code ↗</span>
-      </a>
     </div>
 
-    <div class="footer">
-      Weeb :)
-    </div>
-  </main>
+    <!-- Main Workspace Area -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
 
-  <div id="toast" class="toast">Discord naam "Gitjappa" gekopieerd!</div>
+        <!-- =========================================================
+        0. LINKS & PROFILE VIEW (GitJappa Theme)
+        ========================================================== -->
+        <section id="view-links" class="tool-view flex-1 flex items-center justify-center">
+            <div class="w-full max-w-md bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-[28px] p-8 shadow-2xl text-center text-slate-900 dark:text-white font-outfit relative overflow-hidden transition-colors duration-200">
+                <!-- Background ambient glows -->
+                <div class="absolute -top-20 -left-20 w-48 h-48 bg-[#5865F2] rounded-full filter blur-3xl opacity-20 dark:opacity-30 pointer-events-none"></div>
+                <div class="absolute -bottom-20 -right-20 w-48 h-48 bg-[#e11d48] rounded-full filter blur-3xl opacity-20 dark:opacity-30 pointer-events-none"></div>
 
-  <script>
-    function copyDiscord() {
-      navigator.clipboard.writeText("Gitjappa").then(() => {
-        const toast = document.getElementById("toast");
-        const badge = document.getElementById("discord-badge");
-        
-        toast.classList.add("show");
-        badge.textContent = "Gekopieerd ✓";
+                <!-- Avatar -->
+                <div class="w-24 h-24 mx-auto mb-4 rounded-[26px] bg-gradient-to-tr from-[#6366f1] via-[#ec4899] to-[#f59e0b] p-[3px] shadow-lg">
+                    <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[23px] flex items-center justify-center text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        GJ
+                    </div>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight mb-1">GitJappa</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Find me on gaming & coding platforms</p>
 
-        setTimeout(() => {
-          toast.classList.remove("show");
-          badge.textContent = "Kopieer";
-        }, 2500);
-      });
-    }
-  </script>
+                <!-- Links List -->
+                <div class="flex flex-col gap-4 text-left">
+                    <!-- Roblox -->
+                    <a href="https://www.roblox.com/users/4028286880/profile" target="_blank" rel="noopener noreferrer" 
+                       class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#232527] to-[#191b1d] text-white border border-red-500/30 hover:border-red-500 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-center gap-4 z-10">
+                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-red-600 to-red-800 flex items-center justify-center shadow-md">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5.164 0L0 18.627L18.836 24L24 5.373L5.164 0ZM14.072 14.614L9.386 13.279L10.721 8.593L15.407 9.928L14.072 14.614Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-base leading-snug">Roblox</h2>
+                                <span class="text-xs text-slate-300 block">View my profile</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 group-hover:bg-red-600 transition z-10">Open ↗</span>
+                    </a>
 
+                    <!-- Discord -->
+                    <button type="button" onclick="copyDiscordName()" 
+                            class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#5865F2] to-[#404EED] text-white border border-white/20 hover:border-white/50 transition-all duration-200 hover:-translate-y-1 shadow-lg cursor-pointer">
+                        <div class="flex items-center gap-4 z-10">
+                            <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shadow-md">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-base leading-snug">Discord</h2>
+                                <span class="text-xs text-white/80 block">Gitjappa</span>
+                            </div>
+                        </div>
+                        <span id="discord-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/20 group-hover:bg-white/30 transition z-10">Copy</span>
+                    </button>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/GitJappa" target="_blank" rel="noopener noreferrer" 
+                       class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#161b22] to-[#0d1117] text-white border border-slate-700 hover:border-slate-400 transition-all duration-200 hover:-translate-y-1 shadow-lg">
+                        <div class="flex items-center gap-4 z-10">
+                            <div class="w-11 h-11 rounded-xl bg-[#21262d] border border-slate-700 flex items-center justify-center shadow-md">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="font-bold text-base leading-snug">GitHub</h2>
+                                <span class="text-xs text-slate-400 block">@GitJappa</span>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 group-hover:bg-emerald-600 transition z-10">Code ↗</span>
+                    </a>
+                </div>
+
+                <div class="mt-6 text-xs text-slate-500 dark:text-slate-400 font-mono">
+                    Weeb :)
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+        1. CALCULATOR VIEW
+        ========================================================== -->
+        <section id="view-calculator" class="tool-view hidden flex-1 flex items-center justify-center">
+            <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 transition-colors duration-200">
+                <!-- Display Screen -->
+                <div class="bg-slate-900 dark:bg-slate-950 rounded-2xl p-5 mb-5 text-right flex flex-col justify-end min-h-[120px] shadow-inner overflow-hidden border border-slate-800">
+                    <div id="calc-history" class="text-slate-400 font-mono text-sm h-6 truncate mb-1"></div>
+                    <div id="calc-display" class="text-white font-mono text-4xl font-semibold tracking-tight truncate">0</div>
+                </div>
+
+                <!-- Keypad Grid -->
+                <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+                    <button onclick="calcClear()" class="h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 active:scale-95 text-rose-600 dark:text-rose-400 font-semibold text-lg transition flex items-center justify-center">AC</button>
+                    <button onclick="calcToggleSign()" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold text-lg transition flex items-center justify-center">+/-</button>
+                    <button onclick="calcPercent()" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold text-lg transition flex items-center justify-center">%</button>
+                    <button onclick="calcOperator('/')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">÷</button>
+
+                    <button onclick="calcDigit('7')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">7</button>
+                    <button onclick="calcDigit('8')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">8</button>
+                    <button onclick="calcDigit('9')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">9</button>
+                    <button onclick="calcOperator('*')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">×</button>
+
+                    <button onclick="calcDigit('4')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">4</button>
+                    <button onclick="calcDigit('5')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">5</button>
+                    <button onclick="calcDigit('6')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">6</button>
+                    <button onclick="calcOperator('-')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">−</button>
+
+                    <button onclick="calcDigit('1')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">1</button>
+                    <button onclick="calcDigit('2')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">2</button>
+                    <button onclick="calcDigit('3')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">3</button>
+                    <button onclick="calcOperator('+')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">+</button>
+
+                    <button onclick="calcDigit('0')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">0</button>
+                    <button onclick="calcDecimal()" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">.</button>
+                    <button onclick="calcBackspace()" aria-label="Backspace" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold transition flex items-center justify-center">
+                        <i data-lucide="delete" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="calcEquals()" class="h-14 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-xl shadow-md shadow-brand-500/25 transition flex items-center justify-center">=</button>
+                </div>
+                <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4">Keyboard supported (0-9, +, -, *, /, Enter, Backspace)</p>
+            </div>
+        </section>
+
+        <!-- =========================================================
+        2. STUDY TIMER VIEW
+        ========================================================== -->
+        <section id="view-timer" class="tool-view hidden flex-1 flex items-center justify-center">
+            <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 text-center transition-colors duration-200">
+                <div class="inline-flex flex-wrap justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl mb-6">
+                    <button onclick="setTimerMode('focus', 25)" id="mode-focus" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm transition">
+                        Focus (25:00)
+                    </button>
+                    <button onclick="setTimerMode('short', 5)" id="mode-short" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        Short Break (05:00)
+                    </button>
+                    <button onclick="setTimerMode('long', 15)" id="mode-long" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                        Long Break (15:00)
+                    </button>
+                </div>
+
+                <div class="relative w-60 h-60 sm:w-64 sm:h-64 mx-auto my-4 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="52" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="8" fill="none" />
+                        <circle id="timer-progress-ring" cx="60" cy="60" r="52" stroke="#4f46e5" stroke-width="8" fill="none"
+                                stroke-dasharray="326.7256" stroke-dashoffset="0" stroke-linecap="round"
+                                class="transition-all duration-300" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="timer-status-label" class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-indigo-400 mb-1">Focus Session</span>
+                        <div id="timer-display" class="font-mono text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white tracking-tight">25:00</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 mt-6">
+                    <button id="timer-start-btn" onclick="toggleTimer()" class="px-8 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-semibold text-base shadow-lg shadow-brand-500/25 flex items-center gap-2 transition">
+                        <i id="timer-start-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+                        <span id="timer-start-text">Start</span>
+                    </button>
+                    <button onclick="resetTimer()" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold transition" title="Reset Timer">
+                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+                    <form onsubmit="applyCustomTimer(event)" class="flex items-center gap-2">
+                        <label for="custom-minutes" class="text-slate-500 dark:text-slate-400 font-medium">Custom (min):</label>
+                        <input type="number" id="custom-minutes" min="1" max="180" value="45" class="w-16 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500">
+                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium transition">Set</button>
+                    </form>
+
+                    <div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 px-3.5 py-1.5 rounded-xl font-medium">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>Completed: <strong id="session-count" class="font-bold">0</strong></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+        3. NOTES VIEW
+        ========================================================== -->
+        <section id="view-notes" class="tool-view hidden flex-1 flex flex-col">
+            <div class="flex-1 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row min-h-[560px] transition-colors duration-200">
+                <aside class="w-full md:w-72 lg:w-80 bg-slate-50/80 dark:bg-slate-950/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
+                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-bold text-slate-800 dark:text-slate-100 text-base">My Notes</h2>
+                            <button onclick="createNewNote()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>New Note</span>
+                            </button>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="notes-search" oninput="renderNotesList()" placeholder="Search notes..." class="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500">
+                        </div>
+                    </div>
+
+                    <div id="notes-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 max-h-56 md:max-h-none"></div>
+                </aside>
+
+                <div class="flex-1 flex flex-col bg-white dark:bg-slate-900">
+                    <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <span id="note-save-status" class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                                <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Saved locally
+                            </span>
+                            <span>•</span>
+                            <span id="note-word-count">0 words, 0 chars</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyNoteToClipboard()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Copy</span>
+                            </button>
+                            <button onclick="downloadNoteTxt()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Download .txt</span>
+                            </button>
+                            <button onclick="deleteCurrentNote()" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="Delete Note">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 flex flex-col p-5 sm:p-7">
+                        <input type="text" id="note-title-input" oninput="updateCurrentNote()" placeholder="Note Title..." class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white bg-transparent placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none mb-4">
+                        <textarea id="note-body-input" oninput="updateCurrentNote()" placeholder="Start typing your study notes, ideas, or to-do lists here..." class="flex-1 w-full resize-none text-slate-700 dark:text-slate-300 bg-transparent leading-relaxed placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none text-base"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+        4. PAINT VIEW
+        ========================================================== -->
+        <section id="view-paint" class="tool-view hidden flex-1 flex flex-col">
+            <div class="flex-1 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col transition-colors duration-200">
+                <div class="p-3.5 sm:px-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
+                            <button id="paint-tool-brush" onclick="setPaintTool('brush')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Brush
+                            </button>
+                            <button id="paint-tool-eraser" onclick="setPaintTool('eraser')" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Eraser
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <input type="color" id="paint-color" value="#4f46e5" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-white dark:bg-slate-800">
+                            <select id="paint-size" class="px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
+                                <option value="2">Thin (2px)</option>
+                                <option value="5" selected>Normal (5px)</option>
+                                <option value="12">Thick (12px)</option>
+                                <option value="24">Bold (24px)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear
+                        </button>
+                        <button onclick="downloadCanvas()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Save Image
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex-1 relative bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4">
+                    <canvas id="paint-canvas" class="bg-white rounded-2xl shadow-md cursor-crosshair w-full h-[450px] max-w-4xl"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Initialize Lucide Icons ---
+        lucide.createIcons();
+
+        // --- Theme Toggle Logic (Standard: Dark) ---
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+            localStorage.setItem('gitjappa_theme', isDark ? 'dark' : 'light');
+        }
+
+        // Apply saved theme on load (defaulting to dark)
+        (function initTheme() {
+            const savedTheme = localStorage.getItem('gitjappa_theme');
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (savedTheme === 'light') {
+                htmlEl.classList.remove('dark');
+                icon.setAttribute('data-lucide', 'moon');
+            } else {
+                htmlEl.classList.add('dark');
+                icon.setAttribute('data-lucide', 'sun');
+            }
+            lucide.createIcons();
+        })();
+
+        // --- Live Clock ---
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            const clockEl = document.getElementById('header-clock');
+            if (clockEl) clockEl.textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- Toast Notification Helper ---
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // --- Tab Switching ---
+        let currentTab = 'links';
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tool-view').forEach(v => v.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(t => {
+                t.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            });
+
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeTab = document.getElementById(`tab-${tabId}`);
+            if (activeTab) {
+                activeTab.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm';
+            }
+
+            if (tabId === 'links') {
+                document.body.classList.add('gitjappa-bg');
+            } else {
+                document.body.classList.remove('gitjappa-bg');
+            }
+
+            if (tabId === 'paint') {
+                initCanvasSize();
+            }
+        }
+
+        // --- Discord Copy Feature ---
+        function copyDiscordName() {
+            navigator.clipboard.writeText("Gitjappa").then(() => {
+                const badge = document.getElementById("discord-badge");
+                badge.textContent = "Copied ✓";
+                showToast('Discord username "Gitjappa" copied!');
+                setTimeout(() => {
+                    badge.textContent = "Copy";
+                }, 2500);
+            });
+        }
+
+        // --- Calculator Logic ---
+        let calcVal = '0';
+        let calcHist = '';
+        let waitingForOperand = false;
+
+        function updateCalcDisplay() {
+            document.getElementById('calc-display').textContent = calcVal;
+            document.getElementById('calc-history').textContent = calcHist;
+        }
+
+        function calcClear() {
+            calcVal = '0';
+            calcHist = '';
+            waitingForOperand = false;
+            updateCalcDisplay();
+        }
+
+        function calcDigit(digit) {
+            if (calcVal === '0' || waitingForOperand) {
+                calcVal = digit;
+                waitingForOperand = false;
+            } else {
+                calcVal = calcVal.length < 12 ? calcVal + digit : calcVal;
+            }
+            updateCalcDisplay();
+        }
+
+        function calcDecimal() {
+            if (waitingForOperand) {
+                calcVal = '0.';
+                waitingForOperand = false;
+                updateCalcDisplay();
+                return;
+            }
+            if (!calcVal.includes('.')) {
+                calcVal += '.';
+            }
+            updateCalcDisplay();
+        }
+
+        function calcOperator(op) {
+            calcHist = calcVal + ' ' + op;
+            waitingForOperand = true;
+            updateCalcDisplay();
+        }
+
+        function calcEquals() {
+            try {
+                let expr = calcHist + ' ' + calcVal;
+                expr = expr.replace(/×/g, '*').replace(/÷/g, '/');
+                let result = Function('"use strict";return (' + expr + ')')();
+                calcHist = expr + ' =';
+                calcVal = String(Math.round(result * 100000000) / 100000000);
+                waitingForOperand = true;
+                updateCalcDisplay();
+            } catch {
+                calcVal = 'Error';
+                updateCalcDisplay();
+            }
+        }
+
+        function calcToggleSign() {
+            calcVal = String(parseFloat(calcVal) * -1);
+            updateCalcDisplay();
+        }
+
+        function calcPercent() {
+            calcVal = String(parseFloat(calcVal) / 100);
+            updateCalcDisplay();
+        }
+
+        function calcBackspace() {
+            if (calcVal.length > 1) {
+                calcVal = calcVal.slice(0, -1);
+            } else {
+                calcVal = '0';
+            }
+            updateCalcDisplay();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.getElementById('view-calculator').classList.contains('hidden')) return;
+            if (e.key >= '0' && e.key <= '9') calcDigit(e.key);
+            if (e.key === '.') calcDecimal();
+            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') calcOperator(e.key);
+            if (e.key === 'Enter' || e.key === '=') calcEquals();
+            if (e.key === 'Backspace') calcBackspace();
+            if (e.key === 'Escape') calcClear();
+        });
+
+        // --- Study Timer Logic ---
+        let timerInterval = null;
+        let timeLeft = 25 * 60;
+        let totalTime = 25 * 60;
+        let isTimerRunning = false;
+        let completedSessions = 0;
+
+        function setTimerMode(mode, minutes) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            updateTimerStartButton();
+
+            document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+                btn.className = 'timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+            });
+            document.getElementById(`mode-${mode}`).className = 'timer-mode-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm transition';
+
+            const labels = { focus: 'Focus Session', short: 'Short Break', long: 'Long Break' };
+            document.getElementById('timer-status-label').textContent = labels[mode];
+
+            totalTime = minutes * 60;
+            timeLeft = totalTime;
+            updateTimerDisplay();
+        }
+
+        function applyCustomTimer(e) {
+            e.preventDefault();
+            const mins = parseInt(document.getElementById('custom-minutes').value) || 25;
+            setTimerMode('focus', mins);
+            showToast(`Timer set to ${mins} minutes`);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+            document.title = `${m}:${s} — GitJappa FocusHub`;
+
+            const ring = document.getElementById('timer-progress-ring');
+            const circumference = 326.7256;
+            const offset = circumference - (timeLeft / totalTime) * circumference;
+            ring.style.strokeDashoffset = offset;
+        }
+
+        function toggleTimer() {
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+            } else {
+                isTimerRunning = true;
+                timerInterval = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        completedSessions++;
+                        document.getElementById('session-count').textContent = completedSessions;
+                        showToast('Timer session completed! Great job!');
+                        updateTimerStartButton();
+                    }
+                }, 1000);
+            }
+            updateTimerStartButton();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timeLeft = totalTime;
+            updateTimerDisplay();
+            updateTimerStartButton();
+        }
+
+        function updateTimerStartButton() {
+            const icon = document.getElementById('timer-start-icon');
+            const text = document.getElementById('timer-start-text');
+            if (isTimerRunning) {
+                text.textContent = 'Pause';
+                icon.setAttribute('data-lucide', 'pause');
+            } else {
+                text.textContent = 'Start';
+                icon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        }
+
+        // --- Notes Logic ---
+        let notes = JSON.parse(localStorage.getItem('gitjappa_notes')) || [
+            { id: '1', title: 'Welcome Note', body: 'Welcome to GitJappa\'s FocusHub! Write and store your notes locally right here.', updatedAt: Date.now() }
+        ];
+        let currentNoteId = notes[0]?.id || null;
+
+        function saveNotesToStorage() {
+            localStorage.setItem('gitjappa_notes', JSON.stringify(notes));
+        }
+
+        function renderNotesList() {
+            const query = document.getElementById('notes-search').value.toLowerCase();
+            const listEl = document.getElementById('notes-list');
+            listEl.innerHTML = '';
+
+            const filtered = notes.filter(n => n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No notes found</div>`;
+                return;
+            }
+
+            filtered.sort((a, b) => b.updatedAt - a.updatedAt).forEach(note => {
+                const isActive = note.id === currentNoteId;
+                const item = document.createElement('div');
+                item.onclick = () => selectNote(note.id);
+                item.className = `p-3 rounded-2xl cursor-pointer transition ${isActive ? 'bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700' : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50'}`;
+                item.innerHTML = `
+                    <h3 class="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate mb-0.5">${note.title || 'Untitled Note'}</h3>
+                    <p class="text-xs text-slate-400 truncate">${note.body || 'Empty note...'}</p>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function selectNote(id) {
+            currentNoteId = id;
+            const note = notes.find(n => n.id === id);
+            if (note) {
+                document.getElementById('note-title-input').value = note.title;
+                document.getElementById('note-body-input').value = note.body;
+                updateWordCount();
+            }
+            renderNotesList();
+        }
+
+        function createNewNote() {
+            const newNote = { id: Date.now().toString(), title: 'Untitled Note', body: '', updatedAt: Date.now() };
+            notes.unshift(newNote);
+            selectNote(newNote.id);
+            saveNotesToStorage();
+        }
+
+        function updateCurrentNote() {
+            const note = notes.find(n => n.id === currentNoteId);
+            if (note) {
+                note.title = document.getElementById('note-title-input').value;
+                note.body = document.getElementById('note-body-input').value;
+                note.updatedAt = Date.now();
+                saveNotesToStorage();
+                renderNotesList();
+                updateWordCount();
+            }
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('note-body-input').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const chars = text.length;
+            document.getElementById('note-word-count').textContent = `${words} words, ${chars} chars`;
+        }
+
+        function deleteCurrentNote() {
+            if (notes.length <= 1) {
+                showToast('You must keep at least one note.');
+                return;
+            }
+            notes = notes.filter(n => n.id !== currentNoteId);
+            currentNoteId = notes[0].id;
+            selectNote(currentNoteId);
+            saveNotesToStorage();
+            showToast('Note deleted');
+        }
+
+        function copyNoteToClipboard() {
+            const body = document.getElementById('note-body-input').value;
+            navigator.clipboard.writeText(body).then(() => showToast('Note copied to clipboard!'));
+        }
+
+        function downloadNoteTxt() {
+            const note = notes.find(n => n.id === currentNoteId);
+            if (!note) return;
+            const blob = new Blob([note.body], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${note.title || 'note'}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Note downloaded!');
+        }
+
+        renderNotesList();
+        if (currentNoteId) selectNote(currentNoteId);
+
+        // --- Paint Canvas Logic ---
+        const canvas = document.getElementById('paint-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let paintTool = 'brush';
+
+        function initCanvasSize() {
+            const rect = canvas.getBoundingClientRect();
+            if (canvas.width !== rect.width || canvas.height !== rect.height) {
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = canvas.width;
+                tempCanvas.height = canvas.height;
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCtx.drawImage(canvas, 0, 0);
+
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(tempCanvas, 0, 0);
+            }
+        }
+
+        function setPaintTool(tool) {
+            paintTool = tool;
+            const activeClass = 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm text-xs font-semibold flex items-center gap-1.5 transition';
+            const inactiveClass = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold flex items-center gap-1.5 transition';
+            document.getElementById('paint-tool-brush').className = tool === 'brush' ? activeClass : inactiveClass;
+            document.getElementById('paint-tool-eraser').className = tool === 'eraser' ? activeClass : inactiveClass;
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            ctx.beginPath();
+            const pos = getEventPos(e);
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getEventPos(e);
+            ctx.lineWidth = document.getElementById('paint-size').value;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (paintTool === 'eraser') {
+                ctx.strokeStyle = '#ffffff';
+            } else {
+                ctx.strokeStyle = document.getElementById('paint-color').value;
+            }
+
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+            ctx.beginPath();
+        }
+
+        function getEventPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseleave', stopDrawing);
+
+        canvas.addEventListener('touchstart', (e) => { startDrawing(e); e.preventDefault(); });
+        canvas.addEventListener('touchmove', (e) => { draw(e); e.preventDefault(); });
+        canvas.addEventListener('touchend', stopDrawing);
+
+        function clearCanvas() {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            showToast('Canvas cleared');
+        }
+
+        function downloadCanvas() {
+            const link = document.createElement('a');
+            link.download = 'gitjappa-painting.png';
+            link.href = canvas.toDataURL();
+            link.click();
+            showToast('Drawing saved!');
+        }
+
+        window.addEventListener('load', () => {
+            initCanvasSize();
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        });
+    </script>
 </body>
 </html>
