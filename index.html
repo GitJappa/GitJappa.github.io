@@ -1,861 +1,482 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GitJappa | FocusHub & Links</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        outfit: ['Outfit', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Dark theme background for GitJappa links view */
-        html.dark .gitjappa-bg {
-            background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #05070c);
-        }
-        /* Light theme background for GitJappa links view */
-        html:not(.dark) .gitjappa-bg {
-            background: radial-gradient(circle at top left, #e0e7ff, #f8fafc 55%, #f1f5f9);
-        }
-    </style>
-</head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col selection:bg-brand-100 selection:text-brand-700 transition-colors duration-200 gitjappa-bg">
 
-    <!-- Top Navigation Bar -->
-    <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors duration-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Brand Logo -->
-            <div class="flex items-center gap-2.5 shrink-0 cursor-pointer" onclick="switchTab('links')">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-pink-500 text-white flex items-center justify-center shadow-sm font-outfit font-bold text-base">
-                    GJ
-                </div>
-                <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white hidden sm:inline font-outfit">GitJappa</span>
-            </div>
+<header>
+  <a class="logo" href="https://coornhert-gymnasium.nl/" rel="noopener">
+    <img src="https://coornhert-gymnasium.nl/wp-content/uploads/2022/04/logo.svg" alt="Coornhert Gymnasium">
+  </a>
+  <p class="melding">
+    Een foutje in een vertaling gevonden? Mail cg4056@coornhert-gymnasium.nl met de fout en de verbetering!
+  </p>
+</header>
+
+<main>
+
+  <article class="tekst" id="t-1B">
+    <h2>Tekst 1B</h2>
+    <ol>
+      <li>De slaaf hoorde het lawaai niet, want hij sliep diep.</li>
+      <li>Maar de twee mannen klopten opnieuw op de deur.</li>
+      <li>De slaaf sliep ook nu nog.</li>
+      <li>En Alexander hoorde het lawaai. Vervolgens zei hij tegen zijn zus: "Aspasia, ik hoor lawaai.</li>
+      <li>Maar de slaaf hoort het lawaai niet, omdat hij ook nu nog slaapt.</li>
+      <li>En hij bewaakt ons niet goed."</li>
+      <li>Aspasia zei tegen haar broer: "Alexandros, je hebt gelijk. De slaaf is niet goed, want hij bewaakt ons niet goed, zoals slaven vaak het werk niet goed doen."</li>
+      <li>Opnieuw klopten de mannen op de deur en ze schreeuwden: "Open de deur!</li>
+      <li>En zo niet, dan openen wij de deur met geweld."</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-1C">
+    <h2>Tekst 1C</h2>
+    <ol>
+      <li>Aspasia keek naar haar broer en na korte tijd zei ze: "O Alexandros, ga naar de deur."</li>
+      <li>Maar Alexandros wilde niet en zei tegen zijn zus: "Ik ben bang, Aspasia."</li>
+      <li>Daarna zei Aspasia: "Waarom wekken we de slaaf niet en sturen we hem naar de deur?"</li>
+      <li>En dat deden zij.</li>
+      <li>Zij zeiden tegen de slaaf: "Slaaf, ga naar de deur, heb ook jij angst?"</li>
+      <li>De slaaf zei tegen de broer en de zus: "Ik heb geen angst. Maar ik sliep nog. Nu ga ik naar de deur, vervolgens open ik de deur voor de mannen."</li>
+      <li>De slaaf ging dus naar de deur, en de broer en de zus bleven in de slaapkamer.</li>
+      <li>Vervolgens opende de slaaf de deur, en toen pakten de mannen de slaaf en bonden hem vast.</li>
+      <li>De broer en de zus schreeuwden, maar niemand hoorde hen.</li>
+      <li>Want de vader en de moeder waren naar een offer in Lebadeia.</li>
+      <li>En het huis had slechts één slaaf.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-1D">
+    <h2>Tekst 1D</h2>
+    <ol>
+      <li>Toen niemand de broer en de zus hoorde, zei de bange Alexander tegen zijn zus:</li>
+      <li>'Niemand hoort ons nu.'</li>
+      <li>'Zullen we de deur van de slaapkamer niet met de sluitboom sluiten?'</li>
+      <li>'Je hebt gelijk, Alexander,' zei zijn zus tegen haar broer.</li>
+      <li>Dat deden ze en zo maakten ze de mannen erg boos.</li>
+      <li>Maar de misdadige mannen openden met geweld de deur.</li>
+      <li>Vervolgens grepen ze de kinderen en bonden hen vast.</li>
+      <li>Plotseling zei een van de misdadigers: 'Bij Zeus, ons lot is slecht!'</li>
+      <li>Het meisje is blind!</li>
+      <li>De andere misdadiger zei: 'Je hebt gelijk. Nu zie ik dat ook.'</li>
+      <li>Daarom zei de ene misdadiger tegen de andere: 'Neem daarom alleen de jongen mee.'</li>
+      <li>'En laat de slaaf en het meisje hier achter:'</li>
+      <li>'De slaaf omdat hij oud is en het meisje omdat zij blind is.'</li>
+      <li>De ene bracht de slaaf naar de slaapkamer en liet hem daar samen met het meisje achter.</li>
+      <li>De andere sloot de mond van het meisje en verborg hem in een leren zak.</li>
+      <li>Vervolgens trokken de misdadigers de zak naar buiten.</li>
+      <li>En ze droegen de zak om de beurt.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-2A">
+    <h2>Tekst 2A</h2>
+    <ol>
+      <li>Philippos en Agariste gingen vanuit Athene naar Lebadeia, een plaats verder landinwaarts in Griekenland.</li>
+      <li>De weg was lang en moeilijk door de vele rotsen.</li>
+      <li>Waarom wilden zij naar Lebadeia gaan?</li>
+      <li>Om naar het orakel van Trofonios te gaan.</li>
+      <li>Trofonios was een zoon van de goddelijke arts Asklepios.</li>
+      <li>De mensen vereerden Asklepios en Trofonios na hun dood als goden.</li>
+      <li>Asklepios liet de ziekten van de mensen in Epidauros ophouden en voorspelde het lot voor de mensen.</li>
+      <li>Maar Trofonios deed dit in Lebadeia.</li>
+      <li>Philippos en Agariste wilden de mening van Trofonios over hun kinderen leren kennen.</li>
+      <li>Want Philippos en Agariste hadden twee kinderen: een jongen en een meisje.</li>
+      <li>De jongen was mooi en goed, oftewel recht van lijf en leden.</li>
+      <li>Maar het meisje was blind.</li>
+      <li>De jongen en het meisje waren zeer geliefd bij Philippos en Agariste.</li>
+      <li>Maar het meisje bezorgde hun veel verdriet.</li>
+      <li>Philippos en Agariste waren vermoeid door de zon.</li>
+      <li>Agariste zei tegen Philippos: 'Philippos, het is al middag!'</li>
+      <li>'Ik lijd onder de stralen van de zon.'</li>
+      <li>'Is het niet mogelijk om in de schaduw van de bomen uit te rusten?'</li>
+      <li>Philippos zei echter tegen Agariste: 'Het is niet mogelijk om uit te rusten.'</li>
+      <li>'Want het is noodzakelijk om verder te gaan.'</li>
+      <li>'Als wij op tijd in Lebadeia aanwezig willen zijn.'</li>
+      <li>'Want als wij dat niet doen, zullen de poorten al gesloten zijn.'</li>
+      <li>'En dan is het noodzakelijk om buiten de poorten te slapen.'</li>
+      <li>Philippos zei dat ze verder moesten, omdat ze anders niet op tijd zouden aankomen.</li>
+      <li>'Wij zijn nog veel stadia van Lebadeia verwijderd.'</li>
+      <li>'Het is dus noodzakelijk dat wij ons haasten.'</li>
+      <li>Zo overtuigde Philippos Agariste.</li>
+      <li>Daarna gingen zij in stilte verder.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-2B">
+    <h2>Tekst 2B</h2>
+    <ol>
+      <li>Tegen de avond kwamen Philippos en Agariste met moeite aan in Lebadeia.</li>
+      <li>Ze waren zeer vermoeid.</li>
+      <li>Toen huilde Agariste, maar niet van verdriet, maar van blijdschap.</li>
+      <li>En ze zei blij tegen Philippos: 'Philippos, ik ben erg blij, omdat we op tijd in Lebadeia zijn aangekomen.'</li>
+      <li>Want de poorten zijn nog open.</li>
+      <li>Nu is het mogelijk om de stad binnen te gaan en vervolgens het huis van het goede lot en van de goede god te zoeken.</li>
+      <li>Het is ook mogelijk om daar voor de reizigers te slapen.</li>
+      <li>Ik ben van plan vele uren te slapen.</li>
+      <li>Philippos zei niets, maar knikte alleen naar Agariste.</li>
+      <li>Vervolgens gingen ze door de open poorten.</li>
+      <li>Maar de poortwachter hield hen tegen.</li>
+      <li>De poortwachter zei: 'O vreemdelingen, wie zijn jullie en waar komen jullie vandaan?'</li>
+      <li>'En waarom komen jullie naar Lebadeia? Zeg het!'</li>
+      <li>Philippos zei tegen de poortwachter: 'Wij zijn Philippos en Agariste.'</li>
+      <li>'Wij komen uit Athene en wij zoeken het huis van het goede lot en van de goede god.'</li>
+      <li>'Want wij zijn van plan om morgen naar het heiligdom van Trofonios te gaan.'</li>
+      <li>Philippos zei verder: 'Wij willen de mening van de god horen over onze kinderen.'</li>
+      <li>'En vooral over ons meisje, want zij is blind.'</li>
+      <li>De poortwachter had Philippos niet meer tegengehouden.</li>
+      <li>Hij zei: 'Gegroet, Atheense vreemdelingen!'</li>
+      <li>'Wees welkom en kom de stad binnen!'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-2C">
+    <h2>Tekst 2C</h2>
+    <ol>
+      <li>De poortwachter had Philippos en Agariste toegelaten tot de stad.</li>
+      <li>Vervolgens sloot hij de poort en zei hij tegen de vreemdelingen:</li>
+      <li>‘Nu is er een einde gekomen aan mijn werk en kan ik een beker wijn met water drinken in de herberg.</li>
+      <li>Maar eerst moet ik jullie de weg wijzen naar het huis van de goede Tyche en de goede god.’</li>
+      <li>‘Want het is nodig daar enkele dagen te wachten voordat jullie het heiligdom van Trofonios binnengaan.</li>
+      <li>Iedere dag moeten jullie je lichaam reinigen.’</li>
+      <li>Toen Philippos en Agariste de hele nacht hadden geslapen, wasten zij de volgende dag hun lichaam in de rivier de Hercyna.</li>
+      <li>Vervolgens brachten zij offers aan Trofonios en aan de kinderen van Trofonios.</li>
+      <li>Zo deden zij dat enkele dagen.</li>
+      <li>Op de vierde dag was het mogelijk het heiligdom van Trofonios binnen te gaan, waar de kuil van de slangen was, zoals zij hadden gehoord.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-2D">
+    <h2>Tekst 2D</h2>
+    <ol>
+      <li>Op de vierde avond brachten Philippos en Agariste het laatste offer.</li>
+      <li>De priester slachtte een schaap en onderzocht vervolgens nauwkeurig de ingewanden van het schaap.</li>
+      <li>De ingewanden waren gunstig.</li>
+      <li>Philippos en Agariste waren gelukkig.</li>
+      <li>Het was nu voor Philippos mogelijk om af te dalen in de slangenkuil, waar Trofonios de lotgevallen voorspelde, maar voor Agariste was dat niet mogelijk.</li>
+      <li>Twee dienaren begeleidden Philippos naar de rivier de Hercyna.</li>
+      <li>Daar wasten twee jongens hem.</li>
+      <li>De inwoners van de streek noemden de jongens Hermen.</li>
+      <li>Dat deden ze omdat de jongens de mensen telkens naar de slangenkuil begeleidden.</li>
+      <li>Net zoals Hermes de zielen naar de onderwereld begeleidt.</li>
+      <li>Nadat de Hermen Philippos hadden gewassen en met olijfolie hadden ingesmeerd, begeleidden ze hem naar twee bronnen.</li>
+      <li>Eerst naar de bron van Lethe en daarna naar die van Mnemosyne.</li>
+      <li>Lethe betekent vergetelheid en Mnemosyne betekent herinnering.</li>
+      <li>Het was nodig om uit beide bronnen te drinken.</li>
+      <li>Daarna begeleidden de jongens hem naar het heiligdom van Trofonios en droegen ze een houten ladder.</li>
+      <li>Want het was nodig om met de ladder af te dalen in de slangenkuil.</li>
+      <li>Philippos zelf droeg honingzoete koeken voor de slangen.</li>
+      <li>Maar helaas is het niet mogelijk te vertellen wat er in de kuil gebeurde.</li>
+      <li>Want als iemand de geheimen van Trofonios bekendmaakt, wordt hij volgens de overlevering met de dood gestraft.</li>
+      <li>Maar het is duidelijk dat Philippos na zijn afdaling in de slangenkuil niet meer lachte.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-3A">
+    <h2>Tekst 3A</h2>
+    <ol>
+      <li>Philippos en Agariste waren van plan om Lebadeia zo snel mogelijk te verlaten.</li>
+      <li>Maar eerst moesten ze naar de orakelpriesters gaan.</li>
+      <li>Philippos vertelde de orakelpriesters wat hij in de slangenkuil had gezien.</li>
+      <li>De orakelpriesters dronken een tovermiddel en verklaarden daarna het orakel.</li>
+      <li>Vervolgens spraken ze de woorden van het orakel uit: 'Wie gelukkig is, is ongelukkig. Maar wie ongelukkig is, is beter af.'</li>
+      <li>Na het orakel verlieten Philippos en Agariste Lebadeia en reisden ze naar Thebe.</li>
+      <li>Toen ze in Thebe aankwamen, zochten ze eerst een goede herberg.</li>
+      <li>Daarna aten ze heel veel.</li>
+      <li>Want ze hadden door de reis erg veel honger.</li>
+      <li>Vervolgens wandelden ze rond op de wegen.</li>
+      <li>De wegen waren vol mensen.</li>
+      <li>Want de mensen hielden een jaarmarkt.</li>
+      <li>Daarom waren er mensen uit veel gebieden van Griekenland aanwezig.</li>
+      <li>Philippos en Agariste kwamen uiteindelijk op de slavenmarkt en liepen rond tussen de slaven die te koop werden aangeboden.</li>
+      <li>De slaaf was oud, want hun slaaf in Athene was al oud.</li>
+      <li>Daarom zochten ze een nieuwe slaaf.</li>
+      <li>Plotseling schreeuwde Agariste luid.</li>
+      <li>Philippos vroeg: 'Waarom schreeuwde je zo, Agariste?'</li>
+      <li>Agariste zei: 'Ik schreeuwde luid, omdat ik onze zoon Alexandros bij de nieuwe slaven zag.'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-3B">
+    <h2>Tekst 3B</h2>
+    <ol>
+      <li>Zo sprak Agariste en met een luide schreeuw rende ze naar de jongen toe.</li>
+      <li>Ze pakte zijn hoofd met beide handen vast.</li>
+      <li>Huilend zei ze tegen haar zoon: 'Mijn kind, hoe ben je hier gekomen? En waarom ben je bij de slaven?'</li>
+      <li>Verwijtend zei ze tegen Philippos: 'Waarom doe jij niets?'</li>
+      <li>'Maak dan je zoon los!'</li>
+      <li>Meteen huilde ook Philippos en rende hij huilend naar zijn zoon toe.</li>
+      <li>Hij was van plan hem los te maken.</li>
+      <li>Maar twee mannen renden naar Philippos toe, luid schreeuwend.</li>
+      <li>Ze riepen: 'Man, wat doe je?'</li>
+      <li>'Maak de jongen niet los!'</li>
+      <li>'Betaal eerst de prijs van de slaaf!'</li>
+      <li>De twee mannen grepen Philippos vast en verhinderden hem Alexandros los te maken.</li>
+      <li>Huilend schreeuwde Philippos: 'Thebanen, luister!'</li>
+      <li>'Deze misdadigers hebben mijn zoon geroofd, terwijl mijn vrouw en ik in Lebadeia waren.'</li>
+      <li>'En nu willen ze mijn zoon aan mij verkopen!'</li>
+      <li>'Help mij en grijp de misdadigers!'</li>
+      <li>Nadat ze dat hadden gehoord, renden veel Thebanen naar de misdadigers toe.</li>
+      <li>De twee mannen renden vluchtend weg.</li>
+      <li>Toen maakten Philippos en Agariste Alexandros snel los.</li>
+      <li>Daarna zei Agariste tegen Alexandros: 'Vooruit dan, Alexandros, zeg ons wat er is gebeurd!'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-3C">
+    <h2>Tekst 3C</h2>
+    <ol>
+      <li>Alexandros huilde en schreeuwde: 'Hoe gelukkig ben ik!'</li>
+      <li>'Want ik dacht altijd dat ik een slaaf zou blijven.'</li>
+      <li>'Nu zijn jullie gekomen en hebben jullie mij gevonden.'</li>
+      <li>'Luister dan, en ik zal jullie vertellen wat er is gebeurd.'</li>
+      <li>'Toen jullie naar Lebadeia op reis gingen, vielen twee misdadige mannen ons huis binnen.'</li>
+      <li>'Wij waren niet in staat hen tegen te houden.'</li>
+      <li>'De mannen bonden de slaaf en Aspasia vast en beroofden mij.'</li>
+      <li>Maar kom op, vertel mij waarom jullie naar Thebe zijn gekomen!'</li>
+      <li>Philippos zei: 'Alexandros, wij waren in Lebadeia en ik was in de slangenkuil.'</li>
+      <li>'Daar kreeg ik een moeilijke orakeluitspraak, maar ik heb die niet begrepen.'</li>
+      <li>'Maar nu begrijp ik haar.'</li>
+      <li>'De orakeluitspraak zei dat degene die gelukkig is, ongelukkig is.'</li>
+      <li>'Jij was dus gezond, Aspasia, maar nu hebben die misdadigers jou gegrepen.'</li>
+      <li>Aspasia is thuis en veilig, terwijl ze blind is, zoals ik hoop.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-4A">
+    <h2>Tekst 4A</h2>
+    <ol>
+      <li>Eurycleia was een meisje van vijftien jaar, een dochter van Archiades en Creusa.</li>
+      <li>Archiades en Creusa hadden ook een zoon.</li>
+      <li>Phidippus ging elke dag naar het gymnasium, naar zijn trainer.</li>
+      <li>Daar werd hij getraind, want hij wilde een atleet worden.</li>
+      <li>Maar voor Eurycleia was het niet toegestaan om het huis uit te gaan.</li>
+      <li>Want het was voor haar noodzakelijk om binnen te blijven, omdat ze een meisje was.</li>
+      <li>Zij en haar moeder werkten de hele dag in het vrouwenvertrek, samen met de slavinnen.</li>
+      <li>Want spinnen, weven en naaien waren vrouwenwerk.</li>
+      <li>Zo werkten zij en de slavinnen de hele dag.</li>
+      <li>Vaak werd Eurycleia 's avonds door grote vermoeidheid overmand.</li>
+      <li>Omdat ze moe was, ging ze meteen slapen.</li>
+      <li>Phidippus echter dronk samen met zijn vrienden vaak in de stad.</li>
+      <li>'s Nachts kreeg Eurycleia vaak dezelfde droom.</li>
+      <li>Ze was een jongen en ging vanuit haar huis naar het gymnasium.</li>
+      <li>Vervolgens verliet ze het gymnasium, nadat ze had getraind, maar ze keerde niet meteen naar huis terug.</li>
+      <li>Lange tijd liep ze door de stad, terwijl ze naar de mannen keek en vooral naar de jonge mannen.</li>
+      <li>Ten slotte keerde ze goedgehumeurd naar huis terug en ging ze naar het mannenvertrek.</li>
+      <li>Maar meteen werd ze wakker en dacht ze moedeloos: 'Dit zal mij nooit overkomen, want ik ben nu eenmaal een meisje.'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-4B">
+    <h2>Tekst 4B</h2>
+    <ol>
+      <li>Op een dag werd er op de deur geklopt.</li>
+      <li>De portier opende de deur en vroeg: 'Wie zijn jullie, mannen, en waar komen jullie vandaan?'</li>
+      <li>'Waarom komen jullie naar ons huis, terwijl jullie iets willen?'</li>
+      <li>Hij keek de mannen scherp aan terwijl hij dat zei.</li>
+      <li>De een was oud en de ander was een man van ongeveer dertig jaar.</li>
+      <li>De oude zei tegen de portier: 'Zeg tegen je meester dat wij, Apollonius, de zoon van Dionysodorus uit Oinowe, en Dionysodorus, mijn zoon, aanwezig zijn.'</li>
+      <li>'Wij willen zelf met de meester spreken over een belangrijke zaak.'</li>
+      <li>Nadat de portier dat had gehoord, zei een of andere eunuch tegen hem: 'Je treft mijn meester toevallig thuis aan, hoewel hij vaak afwezig is.'</li>
+      <li>'Maar ik weet niet of hij tijd heeft.'</li>
+      <li>'Daarom moet je zwijgen!'</li>
+      <li>Apollonius onderbrak de slaaf: 'Weet jij niet wie wij zijn?'</li>
+      <li>De slaaf zei: 'Argeades heeft natuurlijk tijd.'</li>
+      <li>'Wij willen met hem spreken over een belangrijke zaak, want...'</li>
+      <li>Daarna vroeg de portier: 'Waarover willen jullie met de meester spreken?'</li>
+      <li>Apollonius zei, terwijl hij zeer boos was: 'Het is jou niet toegestaan dat te horen.'</li>
+      <li>'Argeades zelf zal dat als eerste te weten komen.'</li>
+      <li>Toen hield de portier Apollonius en Dionysodorus niet langer tegen, omdat hij uit het veld geslagen was.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-4C">
+    <h2>Tekst 4C</h2>
+    <ol>
+      <li>Apollonius en Dionysodorus troffen Argeades binnen aan, terwijl hij met een of andere slavin over de maaltijd sprak.</li>
+      <li>Argeades zei tegen haar: 'Ik wilde geit eten, maar jij kon geen geiten vinden. Waarom...?'</li>
+      <li>Argeades stond langzaam op uit zijn stoel, nadat hij de mannen had gezien.</li>
+      <li>Tegelijkertijd zei hij: 'Gegroet, mannen! Ik vind het zeer waardevol dat jullie, mannen uit een oude en rijke familie, naar mij, een man uit het volk, komen.'</li>
+      <li>Vervolgens zei hij tegen de slavin: 'Kom op, slavin, breng de mannen twee stoelen!'</li>
+      <li>De slavin gehoorzaamde de meester meteen en bracht de mannen de stoelen.</li>
+      <li>Nadat Apollonius en Dionysodorus waren gaan zitten, zei Argeades tegen hen: 'Waarom zijn jullie hier gekomen, mannen?'</li>
+      <li>Apollonius zei tegen hem: 'Mijn zoon, Dionysodorus genaamd, wil met jouw dochter Eurycleia trouwen.'</li>
+      <li>'Wij zijn arm, en jouw dochter is van plan om naar een rijke familie te gaan.'</li>
+      <li>'Als zij met mijn zoon wil trouwen, weet ik dat jullie niet arm zijn.'</li>
+      <li>'Maar ik weet niet hoe ik de bruidschat voldoende kan geven.'</li>
+      <li>Apollonius zei tegen hem: 'Wij verlangen geen grote bruidschat.'</li>
+      <li>'Wij willen bovendien een of andere bruidsprijs geven.'</li>
+      <li>Want Dionysodorus had ooit een paard afgeworpen en was daardoor nu een beetje mank.</li>
+      <li>Daarna viel er een lange stilte.</li>
+      <li>Ten slotte zei Argeades: 'Laat het zo zijn. Ik stem in met het huwelijk.'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-4D">
+    <h2>Tekst 4D</h2>
+    <ol>
+      <li>Terwijl de mannen met elkaar spraken, ging de slavin zo snel mogelijk naar het vrouwenvertrek.</li>
+      <li>Daar vertelde ze aan de moeder van Eurycleia dat er enkele mannen in het mannenvertrek aanwezig waren.</li>
+      <li>'Zijn ze aanwezig terwijl ze iets willen?' vroeg Philoxene.</li>
+      <li>'Ze willen spreken over een huwelijk, over dat van Dionysodorus en Eurycleia.'</li>
+      <li>'Ik weet het niet,' antwoordde de slavin, 'maar ik denk...'</li>
+      <li>Philoxene riep: 'Zwijg!'</li>
+      <li>'Het past jou niet om je mening bekend te maken, omdat je een slavin bent.'</li>
+      <li>Toen ging de slavin het vrouwenvertrek uit.</li>
+      <li>De moeder zei tegen Eurycleia: 'O geliefde dochter, jouw vader spreekt met Apollonius over het huwelijk van jou en Dionysodorus.'</li>
+      <li>'Jij bent ongelukkig, mijn kind, want Dionysodorus is mank.'</li>
+      <li>Daarna huilden de moeder en de dochter.</li>
+      <li>De slavinnen gingen stilletjes weg uit het vrouwenvertrek, nadat ze de twee vrouwen hadden achtergelaten.</li>
+      <li>Philo-xena en Eurycleia huilden lange tijd, terwijl ze verdriet hadden over het lot van de vrouwen.</li>
+      <li>Argeades ging naar het vrouwenvertrek en zei plotseling tegen de vrouwen: 'Ik breng jullie goed nieuws!'</li>
+      <li>'Dionysodorus, een jongeman uit een rijke familie, wil met Eurycleia trouwen.'</li>
+      <li>'Wees dus gelukkig met mij, en vooral jij, Eurycleia!'</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-5A">
+    <h2>Tekst 5A</h2>
+    <ol>
+      <li>Zo werd niet veel later, in de maand Gamelion, het huwelijk voltrokken.</li>
+      <li>Veel huwelijken in Athene duurden drie dagen.</li>
+      <li>Op de eerste dag vond de proaulie plaats.</li>
+      <li>Op die dag waste de bruid zich met heilig water.</li>
+      <li>Dat water werd uit de bron van de Negen Bronnen gehaald door een jongeman die waterdrager werd genoemd.</li>
+      <li>Daarna werd de bruid versierd en met mooie kleding aangekleed.</li>
+      <li>Vervolgens ging zij meestal met haar moeder naar het heiligdom van Artemis.</li>
+      <li>Daar bracht zij een offer en wijdde zij haar speelgoed en haar gordel aan Artemis.</li>
+      <li>Al deze dingen gebeurden ook bij Eurycleia, maar zij was niet blij.</li>
+      <li>Zij onderging alle rituelen huilend.</li>
+      <li>Volgens de gewoonte was het voor haar noodzakelijk om 's avonds met een kleine jongen te slapen, maar dat wilde zij niet.</li>
+      <li>Ten slotte zeiden haar vader en moeder: 'Kom op, dochter, zwijg nu!'</li>
+      <li>'Het is voor jou niet meer noodzakelijk om met die jongen te slapen, als je morgen maar geen problemen veroorzaakt.'</li>
+      <li>'Maar zeg dit niet tegen de bruidegom!'</li>
+      <li>Want als de bruid met de jongen slaapt, geeft dit haar volgens de overlevering de mogelijkheid om veel zonen te krijgen.</li>
+      <li>Zo wordt het althans gedacht.</li>
+      <li>Wij smeken je: zeg dit niet tegen de bruidegom!</li>
+      <li>Toen gehoorzaamde Eurycleia haar vader en haar moeder.</li>
+      <li>Daarna bracht zij de nacht alleen door. Ze sliep niet, maar dacht na over haar vroegere en haar toekomstige leven.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-5B">
+    <h2>Tekst 5B</h2>
+    <ol>
+      <li>Op de tweede dag werden de huwelijksrituelen zelf voltrokken.</li>
+      <li>Vroeg in de ochtend werd de bruid in dezelfde kleding als de vorige dag versierd.</li>
+      <li>Bovendien werd zij versierd met een mooie diadeem en een mooie sluier.</li>
+      <li>Alle verwanten van de bruid gingen naar de plaats van het feest.</li>
+      <li>Daar was ook de hele familie van de bruidegom aanwezig.</li>
+      <li>Het feest werd de hele dag gehouden en laat in de avond gaf de vader de bruid aan de bruidegom.</li>
+      <li>Terwijl iedereen aanwezig was, vond de ontsluiering plaats.</li>
+      <li>Toen werden ook geschenken aan de bruid gegeven: eerst door de bruidegom en vervolgens door alle aanwezigen.</li>
+      <li>Al deze dingen gebeurden ook bij Eurycleia, maar zij was niet blij met het feest.</li>
+      <li>Want ze was erg bang dat ze met Dionysodorus zou moeten slapen.</li>
+      <li>Toen het tijd was voor de huwelijksprocessie, vergoot Eurycleia in het geheim tranen.</li>
+      <li>Maar Dionysodorus merkte als enige dat ze huilde en zei tegen haar: 'Houd op met huilen en wees gerust!'</li>
+      <li>Hoewel Eurycleia een beetje huilde, stapte ze in de wagen, samen met de bruidegom en diens vrienden.</li>
+      <li>De twee moeders begonnen met fakkels de processie.</li>
+      <li>Veel anderen volgden, terwijl ze fakkels droegen.</li>
+      <li>Zo trok de stoet door de stad naar het huis van Dionysodorus.</li>
+      <li>Iedereen zong onafgebroken bruiloftsliederen, totdat ze bij het huis aankwamen.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-5C">
+    <h2>Tekst 5C</h2>
+    <ol>
+      <li>Nadat de huwelijksstoet bij het huis van de bruidegom was aangekomen, werd deze altijd ontbonden.</li>
+      <li>De vrienden gingen dus terug naar de plaats van het feest.</li>
+      <li>Daar vierden zij nog lange tijd feest.</li>
+      <li>De bruid werd door de moeder van de bruidegom naar het feest gebracht.</li>
+      <li>Daar gaf de bruidegom haar een mooie appel.</li>
+      <li>Want de bruidegom ontving de bruid in zijn eigen huis.</li>
+      <li>Daarna bracht de moeder van de bruidegom hen naar de slaapkamer.</li>
+      <li>In de slaapkamer stonden twee bedden.</li>
+      <li>Het ene bed was opgemaakt, maar het andere niet.</li>
+      <li>Zo bracht ook de moeder van Dionysodorus Eurycleia en Dionysodorus naar de slaapkamer.</li>
+      <li>Nadat zij hen daar had achtergelaten, wierp Eurycleia zich huilend op het niet-opgemaakte bed en schreeuwde: 'O Artemis, help mij!'</li>
+      <li>'Want gisteren heb ik mijn speelgoed en mijn gordel aan u gewijd.'</li>
+      <li>'En vroeger bracht ik altijd offers aan u.'</li>
+      <li>'Het is noodzakelijk dat u mij helpt.'</li>
+      <li>Daarom was Artemis aanwezig en hielp zij Eurycleia.</li>
+      <li>Wat is er in die nacht gebeurd?</li>
+      <li>Wij hebben het niet vernomen.</li>
+      <li>Maar de volgende dag troffen de vrienden Eurycleia en Dionysodorus in hun opgemaakte bed aan.</li>
+      <li>Op die dag, de derde dag, die de epauleia wordt genoemd, ontving Eurycleia nog veel meer geschenken.</li>
+      <li>Terwijl ze blij was, keek ze liefdevol naar Dionysodorus.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-6A">
+    <h2>Tekst 6A</h2>
+    <ol>
+      <li>De aanklager zegt dat ik ten onrechte het geld van de stad ontvang.</li>
+      <li>Want hij heeft mij op een paard zien zitten en meent daarom dat ik niet invalide ben.</li>
+      <li>Bovendien zegt hij dat ik een of ander beroep ken en dat ik zonder dat geld kan leven.</li>
+      <li>Maar, leden van de raad, hij vergist zich, zoals ik zal aantonen.</li>
+      <li>Jullie kennen immers allemaal, denk ik, mijn levensomstandigheden.</li>
+      <li>Toch zal ik het aantonen.</li>
+      <li>Mijn vader heeft mij namelijk niets nagelaten.</li>
+      <li>Mijn moeder heb ik echter tot aan haar dood onderhouden.</li>
+      <li>Ik heb bovendien nog geen kinderen die mij op hun beurt kunnen onderhouden.</li>
+      <li>Mijn beroep levert mij wel een klein beetje inkomen op, maar ik kan het zelf maar met moeite uitoefenen.</li>
+      <li>En ik kan ook geen opvolger vinden die mijn werk voor mij kan doen.</li>
+      <li>Ik heb geen ander geld dan dit.</li>
+      <li>Daarom is het niet rechtvaardig dat jullie mij dit geld afpakken.</li>
+      <li>Luister dus en maak geen lawaai!</li>
+      <li>Toen ik nog jong was, ontving ik het geld altijd van jullie.</li>
+      <li>Waarom willen jullie het nu afpakken?</li>
+      <li>Want het is toch vreemd dat jullie mij vroeger het geld wel gaven, maar het nu willen afpakken.</li>
+      <li>De aanklager zelf heeft mijn armoede bovendien duidelijk aangetoond.</li>
+      <li>Want toen de Panathenaia plaatsvonden en het nodig was dat de burgers de heiligdommen versierden, vroeg de aanklager veel anderen om geld, maar mij vroeg hij niets.</li>
+      <li>Het is dus duidelijk dat die anderen rijk zijn, maar ik niet.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-6B">
+    <h2>Tekst 6B</h2>
+    <ol>
+      <li>Maar over de paardrijkunst hoef ik niet veel woorden vuil te maken.</li>
+      <li>Want ik denk dat alle invaliden een of ander middel zoeken dat hun leven zonder pijn maakt.</li>
+      <li>Zo heb ik ook een paard aangeschaft, waarvan de aanklager vaak melding heeft gemaakt.</li>
+      <li>Hij zegt namelijk dat ik uit overmoed op het paard klim, maar hij liegt.</li>
+      <li>Want ik doe dat niet uit overmoed, maar vanwege mijn lichamelijke beperking.</li>
+      <li>En jullie kennen allemaal de lichamelijke beperking die ik al vanaf mijn geboorte heb.</li>
+      <li>Waarom zei de aanklager dat dan?</li>
+      <li>Het is gemakkelijk te begrijpen dat de aanklager jaloers op mij is.</li>
+      <li>Want hijzelf heeft geen paard waarop hij kan rijden.</li>
+      <li>Maar hij zei ook nog iets anders in zijn aanklacht.</li>
+      <li>Hij probeerde namelijk aan te tonen dat dit paard een bewijs is van mijn vermogen en dat ik vanwege mijn vermogen het geld van de stad ten onrechte ontvang.</li>
+      <li>Maar luister, mannen, en maak geen lawaai!</li>
+      <li>Het paard dat ik gebruik, is oud en kan mij maar met moeite dragen.</li>
+      <li>Als ik geld had, zou ik niet op een oud paard rijden.</li>
+      <li>Want niemand is zo dom dat hij, terwijl hij geld heeft, op een oud paard rijdt.</li>
+      <li>Daarom is ook het paard een bewijs dat ik invalide ben en dat ik het geld dat de stad mij geeft terecht ontvang.</li>
+    </ol>
+  </article>
+
+  <article class="tekst" id="t-6C">
+    <h2>Tekst 6C</h2>
+    <ol>
+      <li>Bovendien zegt de aanklager dat er bij mij veel slechte mensen samenkomen.</li>
+      <li>Dat zijn mensen die hun eigen geld hebben verkwist en proberen het geld van anderen af te pakken.</li>
+      <li>Waarom zei hij dat dan?</li>
+      <li>Want alle burgers bezoeken geregeld bepaalde mensen die jullie op de markt zien, niet alleen mij, maar ook veel anderen.</li>
+      <li>Als hij mij dus beschuldigt, is het dan ook rechtvaardig om de anderen te beschuldigen met wie mensen op de markt praten?</li>
+      <li>Maar de aanklager doet dat niet.</li>
+      <li>Bekijk dit eens, beste mannen!</li>
+      <li>De beroepen van de handwerkslieden op de markt zijn namelijk zeer verschillend.</li>
+      <li>En niet iedereen bezoekt dezelfde handwerkslieden.</li>
+      <li>Misschien is mijn beroep nu juist van dien aard dat slechte mensen naar mij toe komen.</li>
+      <li>Misschien zijn de beroepen van andere mensen zo dat juist goede mensen naar hen toe gaan.</li>
+      <li>Maar daardoor ben ik zelf nog niet slecht.</li>
+      <li>Zo heb ik duidelijk aangetoond, beste leden van de raad, dat alle bewijzen die de aanklager heeft aangevoerd onbetrouwbaar zijn.</li>
+      <li>Geloof hen dus niet, maar geloof mij.</li>
+      <li>Want ik heb de waarheid gesproken over alles.</li>
+      <li>Daarom is het ook rechtvaardig dat jullie mij het geld geven.</li>
+      <li>Als jullie dat doen, kunnen jullie het juiste doen en kan ik de rest van mijn leven in alle rust doorbrengen.</li>
+      <li>De aanklager weet echter dat hij slecht is en dat hij goede mensen benadeelt.</li>
+    </ol>
+  </article>
+
+</main>
 
-            <!-- Navigation Tabs -->
-            <nav class="flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Tool Switcher">
-                <button onclick="switchTab('links')" id="tab-links" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm">
-                    <i data-lucide="user" class="w-4 h-4"></i>
-                    <span>Profile & Links</span>
-                </button>
-                <button onclick="switchTab('calculator')" id="tab-calculator" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                    <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>Calculator</span>
-                </button>
-                <button onclick="switchTab('timer')" id="tab-timer" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                    <i data-lucide="timer" class="w-4 h-4"></i>
-                    <span>Study Timer</span>
-                </button>
-                <button onclick="switchTab('notes')" id="tab-notes" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                    <i data-lucide="file-text" class="w-4 h-4"></i>
-                    <span>Notes</span>
-                </button>
-                <button onclick="switchTab('paint')" id="tab-paint" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-                    <i data-lucide="palette" class="w-4 h-4"></i>
-                    <span>Paint</span>
-                </button>
-            </nav>
 
-            <!-- Top Right Controls: Clock & Dark/Light Switch -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div id="header-clock" class="hidden md:flex items-center text-xs font-mono text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">
-                    12:00 PM
-                </div>
-                <button onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                    <i id="theme-icon" data-lucide="sun" class="w-5 h-5"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Notification Toast -->
-    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toast-message">Action completed</span>
-        </div>
-    </div>
-
-    <!-- Main Workspace Area -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col">
-
-        <!-- =========================================================
-        0. LINKS & PROFILE VIEW (GitJappa Theme)
-        ========================================================== -->
-        <section id="view-links" class="tool-view flex-1 flex items-center justify-center">
-            <div class="w-full max-w-md bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-[28px] p-8 shadow-2xl text-center text-slate-900 dark:text-white font-outfit relative overflow-hidden transition-colors duration-200">
-                <!-- Background ambient glows -->
-                <div class="absolute -top-20 -left-20 w-48 h-48 bg-[#5865F2] rounded-full filter blur-3xl opacity-20 dark:opacity-30 pointer-events-none"></div>
-                <div class="absolute -bottom-20 -right-20 w-48 h-48 bg-[#e11d48] rounded-full filter blur-3xl opacity-20 dark:opacity-30 pointer-events-none"></div>
-
-                <!-- Avatar -->
-                <div class="w-24 h-24 mx-auto mb-4 rounded-[26px] bg-gradient-to-tr from-[#6366f1] via-[#ec4899] to-[#f59e0b] p-[3px] shadow-lg">
-                    <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[23px] flex items-center justify-center text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                        GJ
-                    </div>
-                </div>
-                <h1 class="text-2xl font-extrabold tracking-tight mb-1">GitJappa</h1>
-                <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Find me on gaming & coding platforms</p>
-
-                <!-- Links List -->
-                <div class="flex flex-col gap-4 text-left">
-                    <!-- Roblox -->
-                    <a href="https://www.roblox.com/users/4028286880/profile" target="_blank" rel="noopener noreferrer" 
-                       class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#232527] to-[#191b1d] text-white border border-red-500/30 hover:border-red-500 transition-all duration-200 hover:-translate-y-1 shadow-lg">
-                        <div class="flex items-center gap-4 z-10">
-                            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-red-600 to-red-800 flex items-center justify-center shadow-md">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M5.164 0L0 18.627L18.836 24L24 5.373L5.164 0ZM14.072 14.614L9.386 13.279L10.721 8.593L15.407 9.928L14.072 14.614Z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="font-bold text-base leading-snug">Roblox</h2>
-                                <span class="text-xs text-slate-300 block">View my profile</span>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 group-hover:bg-red-600 transition z-10">Open ↗</span>
-                    </a>
-
-                    <!-- Discord -->
-                    <button type="button" onclick="copyDiscordName()" 
-                            class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#5865F2] to-[#404EED] text-white border border-white/20 hover:border-white/50 transition-all duration-200 hover:-translate-y-1 shadow-lg cursor-pointer">
-                        <div class="flex items-center gap-4 z-10">
-                            <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shadow-md">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="font-bold text-base leading-snug">Discord</h2>
-                                <span class="text-xs text-white/80 block">Gitjappa</span>
-                            </div>
-                        </div>
-                        <span id="discord-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/20 group-hover:bg-white/30 transition z-10">Copy</span>
-                    </button>
-
-                    <!-- GitHub -->
-                    <a href="https://github.com/GitJappa" target="_blank" rel="noopener noreferrer" 
-                       class="group relative flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-[#161b22] to-[#0d1117] text-white border border-slate-700 hover:border-slate-400 transition-all duration-200 hover:-translate-y-1 shadow-lg">
-                        <div class="flex items-center gap-4 z-10">
-                            <div class="w-11 h-11 rounded-xl bg-[#21262d] border border-slate-700 flex items-center justify-center shadow-md">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="font-bold text-base leading-snug">GitHub</h2>
-                                <span class="text-xs text-slate-400 block">@GitJappa</span>
-                            </div>
-                        </div>
-                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 group-hover:bg-emerald-600 transition z-10">Code ↗</span>
-                    </a>
-                </div>
-
-                <div class="mt-6 text-xs text-slate-500 dark:text-slate-400 font-mono">
-                    Weeb :)
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-        1. CALCULATOR VIEW
-        ========================================================== -->
-        <section id="view-calculator" class="tool-view hidden flex-1 flex items-center justify-center">
-            <div class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 transition-colors duration-200">
-                <!-- Display Screen -->
-                <div class="bg-slate-900 dark:bg-slate-950 rounded-2xl p-5 mb-5 text-right flex flex-col justify-end min-h-[120px] shadow-inner overflow-hidden border border-slate-800">
-                    <div id="calc-history" class="text-slate-400 font-mono text-sm h-6 truncate mb-1"></div>
-                    <div id="calc-display" class="text-white font-mono text-4xl font-semibold tracking-tight truncate">0</div>
-                </div>
-
-                <!-- Keypad Grid -->
-                <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
-                    <button onclick="calcClear()" class="h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-900/60 active:scale-95 text-rose-600 dark:text-rose-400 font-semibold text-lg transition flex items-center justify-center">AC</button>
-                    <button onclick="calcToggleSign()" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold text-lg transition flex items-center justify-center">+/-</button>
-                    <button onclick="calcPercent()" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold text-lg transition flex items-center justify-center">%</button>
-                    <button onclick="calcOperator('/')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">÷</button>
-
-                    <button onclick="calcDigit('7')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">7</button>
-                    <button onclick="calcDigit('8')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">8</button>
-                    <button onclick="calcDigit('9')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">9</button>
-                    <button onclick="calcOperator('*')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">×</button>
-
-                    <button onclick="calcDigit('4')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">4</button>
-                    <button onclick="calcDigit('5')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">5</button>
-                    <button onclick="calcDigit('6')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">6</button>
-                    <button onclick="calcOperator('-')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">−</button>
-
-                    <button onclick="calcDigit('1')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">1</button>
-                    <button onclick="calcDigit('2')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">2</button>
-                    <button onclick="calcDigit('3')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">3</button>
-                    <button onclick="calcOperator('+')" class="h-14 rounded-2xl bg-brand-50 dark:bg-indigo-950/60 hover:bg-brand-100 dark:hover:bg-indigo-900/60 active:scale-95 text-brand-600 dark:text-indigo-400 font-bold text-xl transition flex items-center justify-center">+</button>
-
-                    <button onclick="calcDigit('0')" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">0</button>
-                    <button onclick="calcDecimal()" class="h-14 rounded-2xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-700/80 active:scale-95 text-slate-800 dark:text-slate-100 font-semibold text-xl border border-slate-200/60 dark:border-slate-700/60 transition">.</button>
-                    <button onclick="calcBackspace()" aria-label="Backspace" class="h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold transition flex items-center justify-center">
-                        <i data-lucide="delete" class="w-5 h-5"></i>
-                    </button>
-                    <button onclick="calcEquals()" class="h-14 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-bold text-xl shadow-md shadow-brand-500/25 transition flex items-center justify-center">=</button>
-                </div>
-                <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4">Keyboard supported (0-9, +, -, *, /, Enter, Backspace)</p>
-            </div>
-        </section>
-
-        <!-- =========================================================
-        2. STUDY TIMER VIEW
-        ========================================================== -->
-        <section id="view-timer" class="tool-view hidden flex-1 flex items-center justify-center">
-            <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 text-center transition-colors duration-200">
-                <div class="inline-flex flex-wrap justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl mb-6">
-                    <button onclick="setTimerMode('focus', 25)" id="mode-focus" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm transition">
-                        Focus (25:00)
-                    </button>
-                    <button onclick="setTimerMode('short', 5)" id="mode-short" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-                        Short Break (05:00)
-                    </button>
-                    <button onclick="setTimerMode('long', 15)" id="mode-long" class="timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-                        Long Break (15:00)
-                    </button>
-                </div>
-
-                <div class="relative w-60 h-60 sm:w-64 sm:h-64 mx-auto my-4 flex items-center justify-center">
-                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
-                        <circle cx="60" cy="60" r="52" class="stroke-slate-200 dark:stroke-slate-800" stroke-width="8" fill="none" />
-                        <circle id="timer-progress-ring" cx="60" cy="60" r="52" stroke="#4f46e5" stroke-width="8" fill="none"
-                                stroke-dasharray="326.7256" stroke-dashoffset="0" stroke-linecap="round"
-                                class="transition-all duration-300" />
-                    </svg>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span id="timer-status-label" class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-indigo-400 mb-1">Focus Session</span>
-                        <div id="timer-display" class="font-mono text-5xl sm:text-6xl font-bold text-slate-900 dark:text-white tracking-tight">25:00</div>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-center gap-3 mt-6">
-                    <button id="timer-start-btn" onclick="toggleTimer()" class="px-8 py-3.5 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-95 text-white font-semibold text-base shadow-lg shadow-brand-500/25 flex items-center gap-2 transition">
-                        <i id="timer-start-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
-                        <span id="timer-start-text">Start</span>
-                    </button>
-                    <button onclick="resetTimer()" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 font-semibold transition" title="Reset Timer">
-                        <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-                    <form onsubmit="applyCustomTimer(event)" class="flex items-center gap-2">
-                        <label for="custom-minutes" class="text-slate-500 dark:text-slate-400 font-medium">Custom (min):</label>
-                        <input type="number" id="custom-minutes" min="1" max="180" value="45" class="w-16 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500">
-                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium transition">Set</button>
-                    </form>
-
-                    <div class="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 px-3.5 py-1.5 rounded-xl font-medium">
-                        <i data-lucide="award" class="w-4 h-4"></i>
-                        <span>Completed: <strong id="session-count" class="font-bold">0</strong></span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-        3. NOTES VIEW
-        ========================================================== -->
-        <section id="view-notes" class="tool-view hidden flex-1 flex flex-col">
-            <div class="flex-1 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col md:flex-row min-h-[560px] transition-colors duration-200">
-                <aside class="w-full md:w-72 lg:w-80 bg-slate-50/80 dark:bg-slate-950/60 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0">
-                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h2 class="font-bold text-slate-800 dark:text-slate-100 text-base">My Notes</h2>
-                            <button onclick="createNewNote()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
-                                <i data-lucide="plus" class="w-4 h-4"></i>
-                                <span>New Note</span>
-                            </button>
-                        </div>
-                        <div class="relative">
-                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="notes-search" oninput="renderNotesList()" placeholder="Search notes..." class="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:border-brand-500">
-                        </div>
-                    </div>
-
-                    <div id="notes-list" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 max-h-56 md:max-h-none"></div>
-                </aside>
-
-                <div class="flex-1 flex flex-col bg-white dark:bg-slate-900">
-                    <div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 text-xs text-slate-400">
-                            <span id="note-save-status" class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
-                                <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Saved locally
-                            </span>
-                            <span>•</span>
-                            <span id="note-word-count">0 words, 0 chars</span>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <button onclick="copyNoteToClipboard()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
-                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                                <span>Copy</span>
-                            </button>
-                            <button onclick="downloadNoteTxt()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition">
-                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                                <span>Download .txt</span>
-                            </button>
-                            <button onclick="deleteCurrentNote()" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition" title="Delete Note">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="flex-1 flex flex-col p-5 sm:p-7">
-                        <input type="text" id="note-title-input" oninput="updateCurrentNote()" placeholder="Note Title..." class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white bg-transparent placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none mb-4">
-                        <textarea id="note-body-input" oninput="updateCurrentNote()" placeholder="Start typing your study notes, ideas, or to-do lists here..." class="flex-1 w-full resize-none text-slate-700 dark:text-slate-300 bg-transparent leading-relaxed placeholder-slate-300 dark:placeholder-slate-600 focus:outline-none text-base"></textarea>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-        4. PAINT VIEW
-        ========================================================== -->
-        <section id="view-paint" class="tool-view hidden flex-1 flex flex-col">
-            <div class="flex-1 bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden flex flex-col transition-colors duration-200">
-                <div class="p-3.5 sm:px-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-3">
-                        <div class="flex items-center bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl">
-                            <button id="paint-tool-brush" onclick="setPaintTool('brush')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm text-xs font-semibold flex items-center gap-1.5 transition">
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Brush
-                            </button>
-                            <button id="paint-tool-eraser" onclick="setPaintTool('eraser')" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                                <i data-lucide="eraser" class="w-3.5 h-3.5"></i> Eraser
-                            </button>
-                        </div>
-
-                        <div class="flex items-center gap-1.5">
-                            <input type="color" id="paint-color" value="#4f46e5" class="w-8 h-8 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-white dark:bg-slate-800">
-                            <select id="paint-size" class="px-2.5 py-1.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none">
-                                <option value="2">Thin (2px)</option>
-                                <option value="5" selected>Normal (5px)</option>
-                                <option value="12">Thick (12px)</option>
-                                <option value="24">Bold (24px)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <button onclick="clearCanvas()" class="px-3 py-1.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium transition flex items-center gap-1.5">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear
-                        </button>
-                        <button onclick="downloadCanvas()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i> Save Image
-                        </button>
-                    </div>
-                </div>
-
-                <div class="flex-1 relative bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4">
-                    <canvas id="paint-canvas" class="bg-white rounded-2xl shadow-md cursor-crosshair w-full h-[450px] max-w-4xl"></canvas>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- JavaScript Logic -->
-    <script>
-        // --- Initialize Lucide Icons ---
-        lucide.createIcons();
-
-        // --- Theme Toggle Logic (Standard: Dark) ---
-        function toggleTheme() {
-            const htmlEl = document.documentElement;
-            const isDark = htmlEl.classList.toggle('dark');
-            const icon = document.getElementById('theme-icon');
-            icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-            lucide.createIcons();
-            localStorage.setItem('gitjappa_theme', isDark ? 'dark' : 'light');
-        }
-
-        // Apply saved theme on load (defaulting to dark)
-        (function initTheme() {
-            const savedTheme = localStorage.getItem('gitjappa_theme');
-            const htmlEl = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (savedTheme === 'light') {
-                htmlEl.classList.remove('dark');
-                icon.setAttribute('data-lucide', 'moon');
-            } else {
-                htmlEl.classList.add('dark');
-                icon.setAttribute('data-lucide', 'sun');
-            }
-            lucide.createIcons();
-        })();
-
-        // --- Live Clock ---
-        function updateClock() {
-            const now = new Date();
-            const timeString = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-            const clockEl = document.getElementById('header-clock');
-            if (clockEl) clockEl.textContent = timeString;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // --- Toast Notification Helper ---
-        function showToast(message) {
-            const toast = document.getElementById('toast-notification');
-            const msgEl = document.getElementById('toast-message');
-            msgEl.textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
-        }
-
-        // --- Tab Switching ---
-        let currentTab = 'links';
-        function switchTab(tabId) {
-            currentTab = tabId;
-            document.querySelectorAll('.tool-view').forEach(v => v.classList.add('hidden'));
-            document.querySelectorAll('.nav-tab').forEach(t => {
-                t.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
-            });
-
-            document.getElementById(`view-${tabId}`).classList.remove('hidden');
-            const activeTab = document.getElementById(`tab-${tabId}`);
-            if (activeTab) {
-                activeTab.className = 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 whitespace-nowrap bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm';
-            }
-
-            if (tabId === 'links') {
-                document.body.classList.add('gitjappa-bg');
-            } else {
-                document.body.classList.remove('gitjappa-bg');
-            }
-
-            if (tabId === 'paint') {
-                initCanvasSize();
-            }
-        }
-
-        // --- Discord Copy Feature ---
-        function copyDiscordName() {
-            navigator.clipboard.writeText("Gitjappa").then(() => {
-                const badge = document.getElementById("discord-badge");
-                badge.textContent = "Copied ✓";
-                showToast('Discord username "Gitjappa" copied!');
-                setTimeout(() => {
-                    badge.textContent = "Copy";
-                }, 2500);
-            });
-        }
-
-        // --- Calculator Logic ---
-        let calcVal = '0';
-        let calcHist = '';
-        let waitingForOperand = false;
-
-        function updateCalcDisplay() {
-            document.getElementById('calc-display').textContent = calcVal;
-            document.getElementById('calc-history').textContent = calcHist;
-        }
-
-        function calcClear() {
-            calcVal = '0';
-            calcHist = '';
-            waitingForOperand = false;
-            updateCalcDisplay();
-        }
-
-        function calcDigit(digit) {
-            if (calcVal === '0' || waitingForOperand) {
-                calcVal = digit;
-                waitingForOperand = false;
-            } else {
-                calcVal = calcVal.length < 12 ? calcVal + digit : calcVal;
-            }
-            updateCalcDisplay();
-        }
-
-        function calcDecimal() {
-            if (waitingForOperand) {
-                calcVal = '0.';
-                waitingForOperand = false;
-                updateCalcDisplay();
-                return;
-            }
-            if (!calcVal.includes('.')) {
-                calcVal += '.';
-            }
-            updateCalcDisplay();
-        }
-
-        function calcOperator(op) {
-            calcHist = calcVal + ' ' + op;
-            waitingForOperand = true;
-            updateCalcDisplay();
-        }
-
-        function calcEquals() {
-            try {
-                let expr = calcHist + ' ' + calcVal;
-                expr = expr.replace(/×/g, '*').replace(/÷/g, '/');
-                let result = Function('"use strict";return (' + expr + ')')();
-                calcHist = expr + ' =';
-                calcVal = String(Math.round(result * 100000000) / 100000000);
-                waitingForOperand = true;
-                updateCalcDisplay();
-            } catch {
-                calcVal = 'Error';
-                updateCalcDisplay();
-            }
-        }
-
-        function calcToggleSign() {
-            calcVal = String(parseFloat(calcVal) * -1);
-            updateCalcDisplay();
-        }
-
-        function calcPercent() {
-            calcVal = String(parseFloat(calcVal) / 100);
-            updateCalcDisplay();
-        }
-
-        function calcBackspace() {
-            if (calcVal.length > 1) {
-                calcVal = calcVal.slice(0, -1);
-            } else {
-                calcVal = '0';
-            }
-            updateCalcDisplay();
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (document.getElementById('view-calculator').classList.contains('hidden')) return;
-            if (e.key >= '0' && e.key <= '9') calcDigit(e.key);
-            if (e.key === '.') calcDecimal();
-            if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') calcOperator(e.key);
-            if (e.key === 'Enter' || e.key === '=') calcEquals();
-            if (e.key === 'Backspace') calcBackspace();
-            if (e.key === 'Escape') calcClear();
-        });
-
-        // --- Study Timer Logic ---
-        let timerInterval = null;
-        let timeLeft = 25 * 60;
-        let totalTime = 25 * 60;
-        let isTimerRunning = false;
-        let completedSessions = 0;
-
-        function setTimerMode(mode, minutes) {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            updateTimerStartButton();
-
-            document.querySelectorAll('.timer-mode-btn').forEach(btn => {
-                btn.className = 'timer-mode-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
-            });
-            document.getElementById(`mode-${mode}`).className = 'timer-mode-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm transition';
-
-            const labels = { focus: 'Focus Session', short: 'Short Break', long: 'Long Break' };
-            document.getElementById('timer-status-label').textContent = labels[mode];
-
-            totalTime = minutes * 60;
-            timeLeft = totalTime;
-            updateTimerDisplay();
-        }
-
-        function applyCustomTimer(e) {
-            e.preventDefault();
-            const mins = parseInt(document.getElementById('custom-minutes').value) || 25;
-            setTimerMode('focus', mins);
-            showToast(`Timer set to ${mins} minutes`);
-        }
-
-        function updateTimerDisplay() {
-            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-            const s = (timeLeft % 60).toString().padStart(2, '0');
-            document.getElementById('timer-display').textContent = `${m}:${s}`;
-            document.title = `${m}:${s} — GitJappa FocusHub`;
-
-            const ring = document.getElementById('timer-progress-ring');
-            const circumference = 326.7256;
-            const offset = circumference - (timeLeft / totalTime) * circumference;
-            ring.style.strokeDashoffset = offset;
-        }
-
-        function toggleTimer() {
-            if (isTimerRunning) {
-                clearInterval(timerInterval);
-                isTimerRunning = false;
-            } else {
-                isTimerRunning = true;
-                timerInterval = setInterval(() => {
-                    if (timeLeft > 0) {
-                        timeLeft--;
-                        updateTimerDisplay();
-                    } else {
-                        clearInterval(timerInterval);
-                        isTimerRunning = false;
-                        completedSessions++;
-                        document.getElementById('session-count').textContent = completedSessions;
-                        showToast('Timer session completed! Great job!');
-                        updateTimerStartButton();
-                    }
-                }, 1000);
-            }
-            updateTimerStartButton();
-        }
-
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isTimerRunning = false;
-            timeLeft = totalTime;
-            updateTimerDisplay();
-            updateTimerStartButton();
-        }
-
-        function updateTimerStartButton() {
-            const icon = document.getElementById('timer-start-icon');
-            const text = document.getElementById('timer-start-text');
-            if (isTimerRunning) {
-                text.textContent = 'Pause';
-                icon.setAttribute('data-lucide', 'pause');
-            } else {
-                text.textContent = 'Start';
-                icon.setAttribute('data-lucide', 'play');
-            }
-            lucide.createIcons();
-        }
-
-        // --- Notes Logic ---
-        let notes = JSON.parse(localStorage.getItem('gitjappa_notes')) || [
-            { id: '1', title: 'Welcome Note', body: 'Welcome to GitJappa\'s FocusHub! Write and store your notes locally right here.', updatedAt: Date.now() }
-        ];
-        let currentNoteId = notes[0]?.id || null;
-
-        function saveNotesToStorage() {
-            localStorage.setItem('gitjappa_notes', JSON.stringify(notes));
-        }
-
-        function renderNotesList() {
-            const query = document.getElementById('notes-search').value.toLowerCase();
-            const listEl = document.getElementById('notes-list');
-            listEl.innerHTML = '';
-
-            const filtered = notes.filter(n => n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query));
-
-            if (filtered.length === 0) {
-                listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No notes found</div>`;
-                return;
-            }
-
-            filtered.sort((a, b) => b.updatedAt - a.updatedAt).forEach(note => {
-                const isActive = note.id === currentNoteId;
-                const item = document.createElement('div');
-                item.onclick = () => selectNote(note.id);
-                item.className = `p-3 rounded-2xl cursor-pointer transition ${isActive ? 'bg-white dark:bg-slate-800 shadow-sm border border-slate-200/80 dark:border-slate-700' : 'hover:bg-slate-200/50 dark:hover:bg-slate-800/50'}`;
-                item.innerHTML = `
-                    <h3 class="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate mb-0.5">${note.title || 'Untitled Note'}</h3>
-                    <p class="text-xs text-slate-400 truncate">${note.body || 'Empty note...'}</p>
-                `;
-                listEl.appendChild(item);
-            });
-        }
-
-        function selectNote(id) {
-            currentNoteId = id;
-            const note = notes.find(n => n.id === id);
-            if (note) {
-                document.getElementById('note-title-input').value = note.title;
-                document.getElementById('note-body-input').value = note.body;
-                updateWordCount();
-            }
-            renderNotesList();
-        }
-
-        function createNewNote() {
-            const newNote = { id: Date.now().toString(), title: 'Untitled Note', body: '', updatedAt: Date.now() };
-            notes.unshift(newNote);
-            selectNote(newNote.id);
-            saveNotesToStorage();
-        }
-
-        function updateCurrentNote() {
-            const note = notes.find(n => n.id === currentNoteId);
-            if (note) {
-                note.title = document.getElementById('note-title-input').value;
-                note.body = document.getElementById('note-body-input').value;
-                note.updatedAt = Date.now();
-                saveNotesToStorage();
-                renderNotesList();
-                updateWordCount();
-            }
-        }
-
-        function updateWordCount() {
-            const text = document.getElementById('note-body-input').value;
-            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-            const chars = text.length;
-            document.getElementById('note-word-count').textContent = `${words} words, ${chars} chars`;
-        }
-
-        function deleteCurrentNote() {
-            if (notes.length <= 1) {
-                showToast('You must keep at least one note.');
-                return;
-            }
-            notes = notes.filter(n => n.id !== currentNoteId);
-            currentNoteId = notes[0].id;
-            selectNote(currentNoteId);
-            saveNotesToStorage();
-            showToast('Note deleted');
-        }
-
-        function copyNoteToClipboard() {
-            const body = document.getElementById('note-body-input').value;
-            navigator.clipboard.writeText(body).then(() => showToast('Note copied to clipboard!'));
-        }
-
-        function downloadNoteTxt() {
-            const note = notes.find(n => n.id === currentNoteId);
-            if (!note) return;
-            const blob = new Blob([note.body], { type: 'text/plain' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${note.title || 'note'}.txt`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Note downloaded!');
-        }
-
-        renderNotesList();
-        if (currentNoteId) selectNote(currentNoteId);
-
-        // --- Paint Canvas Logic ---
-        const canvas = document.getElementById('paint-canvas');
-        const ctx = canvas.getContext('2d');
-        let isDrawing = false;
-        let paintTool = 'brush';
-
-        function initCanvasSize() {
-            const rect = canvas.getBoundingClientRect();
-            if (canvas.width !== rect.width || canvas.height !== rect.height) {
-                const tempCanvas = document.createElement('canvas');
-                tempCanvas.width = canvas.width;
-                tempCanvas.height = canvas.height;
-                const tempCtx = tempCanvas.getContext('2d');
-                tempCtx.drawImage(canvas, 0, 0);
-
-                canvas.width = rect.width;
-                canvas.height = rect.height;
-
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(tempCanvas, 0, 0);
-            }
-        }
-
-        function setPaintTool(tool) {
-            paintTool = tool;
-            const activeClass = 'px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-brand-600 dark:text-indigo-400 shadow-sm text-xs font-semibold flex items-center gap-1.5 transition';
-            const inactiveClass = 'px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold flex items-center gap-1.5 transition';
-            document.getElementById('paint-tool-brush').className = tool === 'brush' ? activeClass : inactiveClass;
-            document.getElementById('paint-tool-eraser').className = tool === 'eraser' ? activeClass : inactiveClass;
-        }
-
-        function startDrawing(e) {
-            isDrawing = true;
-            ctx.beginPath();
-            const pos = getEventPos(e);
-            ctx.moveTo(pos.x, pos.y);
-        }
-
-        function draw(e) {
-            if (!isDrawing) return;
-            const pos = getEventPos(e);
-            ctx.lineWidth = document.getElementById('paint-size').value;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            if (paintTool === 'eraser') {
-                ctx.strokeStyle = '#ffffff';
-            } else {
-                ctx.strokeStyle = document.getElementById('paint-color').value;
-            }
-
-            ctx.lineTo(pos.x, pos.y);
-            ctx.stroke();
-        }
-
-        function stopDrawing() {
-            isDrawing = false;
-            ctx.beginPath();
-        }
-
-        function getEventPos(e) {
-            const rect = canvas.getBoundingClientRect();
-            const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-            const clientY = e.clientY || (e.touches && e.touches[0].clientY);
-            return {
-                x: clientX - rect.left,
-                y: clientY - rect.top
-            };
-        }
-
-        canvas.addEventListener('mousedown', startDrawing);
-        canvas.addEventListener('mousemove', draw);
-        canvas.addEventListener('mouseup', stopDrawing);
-        canvas.addEventListener('mouseleave', stopDrawing);
-
-        canvas.addEventListener('touchstart', (e) => { startDrawing(e); e.preventDefault(); });
-        canvas.addEventListener('touchmove', (e) => { draw(e); e.preventDefault(); });
-        canvas.addEventListener('touchend', stopDrawing);
-
-        function clearCanvas() {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            showToast('Canvas cleared');
-        }
-
-        function downloadCanvas() {
-            const link = document.createElement('a');
-            link.download = 'gitjappa-painting.png';
-            link.href = canvas.toDataURL();
-            link.click();
-            showToast('Drawing saved!');
-        }
-
-        window.addEventListener('load', () => {
-            initCanvasSize();
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-        });
-    </script>
-</body>
-</html>
