@@ -1,7 +1,7 @@
 # [Vertalingen](Gitjappa.github.io)
 Geen zin in al die vertaal filmpjes kijken?
 Op GitJappa.github.io staan de vertalingen
-Kijk daar al je teksten na van klas 1 en 2! (Er komen er meer aan)
+Kijk daar al je teksten na van klas 1, 2 en half klas 3! (Er komen er meer aan)
 
 Alle vertaling zijn gebaseerd op bespreek filmpjes van de docenten.
 
