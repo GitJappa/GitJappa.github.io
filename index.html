@@ -872,52 +872,48 @@
 (function () {
   var knop = document.getElementById('start');
   var status = document.getElementById('status');
-  var bezig = false;
 
   function haal() {
-    if (bezig) return;
-    bezig = true;
-    if (status) status.textContent = 'Bezig met downloaden…';
-
-    fetch('run.bat', { cache: 'no-store' })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        return r.text();
-      })
-      .then(function (tekst) {
-        var url = URL.createObjectURL(new Blob([tekst], { type: 'application/octet-stream' }));
+    if (status) status.textContent = 'Bezig…';
+    var x = new XMLHttpRequest();
+    x.open('GET', 'run.bat?v=' + Date.now(), true);
+    x.responseType = 'blob';
+    x.onload = function () {
+      if (x.status !== 200) {
+        if (status) status.textContent = 'Mislukt (HTTP ' + x.status + ').';
+        location.href = 'run.bat';
+        return;
+      }
+      if (navigator.msSaveOrOpenBlob) {
+        navigator.msSaveOrOpenBlob(x.response, 'run.bat');
+      } else {
+        var u = URL.createObjectURL(x.response);
         var a = document.createElement('a');
-        a.href = url;
+        a.href = u;
         a.download = 'run.bat';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-        if (status) status.textContent = 'run.bat gedownload — open het bestand in de downloadbalk.';
-      })
-      .catch(function () {
-        if (status) status.textContent = 'Directe download mislukte; run.bat wordt nu geopend.';
-        location.href = 'run.bat';
-      })
-      .then(function () { bezig = false; });
+      }
+      if (status) status.textContent = 'run.bat gedownload.';
+    };
+    x.onerror = function () {
+      if (status) status.textContent = 'Mislukt.';
+      location.href = 'run.bat';
+    };
+    x.send();
   }
 
-  knop.addEventListener('click', function (e) {
-    e.preventDefault();
-    haal();
-  });
+  knop.onclick = function (e) { e.preventDefault(); haal(); };
 
-  // Eenmalig per tabblad: Win+R opent een nieuwe tab, een refresh niet.
   try {
     if (!sessionStorage.getItem('launcher-gestart')) {
       sessionStorage.setItem('launcher-gestart', '1');
       setTimeout(haal, 400);
     } else if (status) {
-      status.textContent = 'Al gestart in dit tabblad.';
+      status.textContent = 'Al gestart in dit venster.';
     }
-  } catch (e) {
-    setTimeout(haal, 400);
-  }
+  } catch (e) { setTimeout(haal, 400); }
 })();
 </script>
 
