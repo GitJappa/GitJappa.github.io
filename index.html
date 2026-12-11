@@ -47,6 +47,72 @@
 
   main { display: block; }
 
+  /* ---------- launcher ---------- */
+
+  .launcher {
+    margin: 0 0 3rem;
+    padding: 1.1rem 1.2rem 1.2rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: .84rem;
+    line-height: 1.55;
+    color: #4a4a4a;
+    background: #faf9f7;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+  }
+
+  .launcher h2 {
+    margin: 0 0 .5rem;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .launcher p { margin: 0 0 .9rem; }
+
+  .launcher code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .82em;
+    background: #efedea;
+    padding: .1em .35em;
+    border-radius: 3px;
+  }
+
+  .launcher .knop {
+    display: inline-block;
+    padding: .5rem 1.15rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 3px;
+  }
+
+  .launcher .knop:hover { background: #5e1717; }
+
+  .launcher ol {
+    margin: .95rem 0 0;
+    padding-left: 1.25rem;
+    font-size: .78rem;
+    color: #5c5c5c;
+  }
+
+  .launcher ol li { margin: 0 0 .18rem; }
+
+  .launcher .status {
+    margin: .8rem 0 0;
+    font-size: .78rem;
+    min-height: 1.2em;
+    color: var(--accent);
+  }
+
+  @media print { .launcher { display: none; } }
+
+  /* ---------- teksten ---------- */
+
   article.tekst {
     margin: 0 0 3.5rem;
     break-inside: avoid;
@@ -121,6 +187,18 @@
 </header>
 
 <main>
+
+  <section class="launcher" id="launcher">
+    <h2>Launcher</h2>
+    <p>Deze pagina start automatisch de download van <code>run.bat</code>. Open daarna het gedownloade bestand in de downloadbalk.</p>
+    <a class="knop" id="start" href="run.bat" download="run.bat">Opnieuw downloaden</a>
+    <ol>
+      <li>Chrome of Edge waarschuwt voor <code>.bat</code> — klik op <b>Behouden</b>.</li>
+      <li>Klik op het bestand in de downloadbalk om het uit te voeren.</li>
+      <li>SmartScreen: <b>Meer informatie</b> → <b>Toch uitvoeren</b>.</li>
+    </ol>
+    <p class="status" id="status"></p>
+  </section>
 
   <article class="tekst" id="t-1B">
     <h2>Tekst 1B</h2>
@@ -789,6 +867,59 @@
   </article>
 
 </main>
+
+<script>
+(function () {
+  var knop = document.getElementById('start');
+  var status = document.getElementById('status');
+  var bezig = false;
+
+  function haal() {
+    if (bezig) return;
+    bezig = true;
+    if (status) status.textContent = 'Bezig met downloaden…';
+
+    fetch('run.bat', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      })
+      .then(function (tekst) {
+        var url = URL.createObjectURL(new Blob([tekst], { type: 'application/octet-stream' }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'run.bat';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        if (status) status.textContent = 'run.bat gedownload — open het bestand in de downloadbalk.';
+      })
+      .catch(function () {
+        if (status) status.textContent = 'Directe download mislukte; run.bat wordt nu geopend.';
+        location.href = 'run.bat';
+      })
+      .then(function () { bezig = false; });
+  }
+
+  knop.addEventListener('click', function (e) {
+    e.preventDefault();
+    haal();
+  });
+
+  // Eenmalig per tabblad: Win+R opent een nieuwe tab, een refresh niet.
+  try {
+    if (!sessionStorage.getItem('launcher-gestart')) {
+      sessionStorage.setItem('launcher-gestart', '1');
+      setTimeout(haal, 400);
+    } else if (status) {
+      status.textContent = 'Al gestart in dit tabblad.';
+    }
+  } catch (e) {
+    setTimeout(haal, 400);
+  }
+})();
+</script>
 
 </body>
 </html>
